@@ -396,7 +396,66 @@ YEARS["ccp-ap"] = {
   blurb: "Earning college credit while you're still at Moeller.",
   order: ["ccp","ap","choosing"],
   sections: {
-    ccp: placeholderSection("College Credit Plus (CCP)", "How CCP works, eligibility, and deadlines."),
+ccp: {
+      title: "College Credit Plus (CCP)",
+      desc: "Ohio's College Credit Plus gives students in grades 7-12 the chance to earn high school and college credit simultaneously by taking courses at participating Ohio colleges or universities. Tuition is free (*nonpublic school students must apply for funding, see information below) if your student takes classes at a public college. There may be modest fees for private college credit.\n\nAll public colleges and certain private colleges in Ohio are participating.\n\nThe purpose of this program is to promote rigorous academic pursuits and to provide a wide variety of options to college-ready students. A College Credit Plus student enjoys the opportunity to pursue more challenging classes and explore college interests sooner. Your child can earn anywhere from a few college credits to more than a year's worth while still in high school. College Credit Plus can reduce your child's time in college and greatly reduce your family's higher education costs.\n\nFor more information about CCP please read the CCP Student Guide. There are important considerations for participating in the program outlined in the guide.\n\n2026 Virtual CCP Information Night Video",
+      stacked: true,
+      compactCards: true,
+      accentCards: true,
+      // The courses table shows first, then the cards below it.
+      table: {
+        caption: "Courses",
+        wrap: true,
+        headers: ["Moeller Course", "College", "Location", "College Course Code", "Credit Hours"],
+        rows: [
+          ["Foundations of Engineering Design Thinking I", "University of Cincinnati", "Moeller HS", "ENED1100", "3"],
+          ["Foundations of Engineering Design Thinking II", "University of Cincinnati", "Moeller HS", "ENED1120", "3"],
+          ["Fundamentals of Information Technology", "University of Cincinnati", "Moeller HS", "IT1050", "3"],
+          ["Computer Programming I", "University of Cincinnati", "Moeller HS", "IT1090", "3"],
+          ["Fundamentals of Web Development", "University of Cincinnati", "Moeller HS", "IT2040C", "3"],
+          ["Computer Networking", "University of Cincinnati", "Moeller HS", "IT1080C", "3"],
+          ["System Administration", "University of Cincinnati", "Moeller HS", "IT1081C", "3"],
+          ["Database Management I", "University of Cincinnati", "Moeller HS", "IT2060", "3"],
+          ["Multivariable Calculus", "University of Cincinnati", "Moeller HS", "MAT 2063", "4"],
+          ["Differential Calculus", "University of Cincinnati", "Moeller HS", "MAT 2073", "3"],
+          ["European History", "University of Cincinnati", "Moeller HS", "HST 1006", "3"]
+        ]
+      },
+      items: [
+        {title: "Important Dates:", bullets: [
+          "January – attend CCP Information Night virtual presentation",
+          "March 15th – Apply to University of Cincinnati",
+          "April 1st – State funding application must be submitted by 5:00 p.m."
+        ], tips: [
+          {text: "**If students do not receive funding and wish to receive college credit, they must pay for the course at the self-pay rate of $125/credit hour. Students are billed directly by UC."},
+          {text: "**Students can take CCP through any other universities that offer the program, however, UC is the only university we use to offer on-site courses."}
+        ]},
+        {title: "Step 1 - Learn more about CCP", bullets: [
+          "January - Attend CCP Information Night (Virtual Presentation)",
+          "Complete the Counseling Requirement before March 1. During the registration process, CCP will be discussed with students, including the risks and benefits of participating.",
+          "Complete the College Credit Plus Counseling Acknowledgement Form. This form indicates that you and your family have received information about the program and are aware of your responsibilities."
+        ], tip: {text: "Step 1-4 is only for first-time applicants. If you've already been accepted to UC and have previously taken a CCP course, proceed to step 5."}},
+        {title: "Step 2 – Sign up for Ohio ID", bullets: [
+          "Sign up for OH|ID account if you don't currently have one. This must be done before you apply for funding. Log In | OHID | Ohio's State Digital Identity Standard",
+          "Start this process early because it could take some time.",
+          "If you receive EdChoice, use the same OH|ID for the CCP process."
+        ]},
+        {title: "Step 3 - Apply to the college", bullets: [
+          "Apply to CCP, College Credit Plus, University of Cincinnati (uc.edu)",
+          "Once admitted, the college will email your student an admissions letter. Upload a copy of the letter to your CCP Funding Application through the Ohio ID portal."
+        ]},
+        {title: "Step 5 - Submit your CCP funding application", bullets: [
+          "Feb. 1 – April 1 Apply for funding to cover your student's tuition cost. Here is a link to the CCP Funding Application Manual",
+          "Funding is not need or merit based. All are encouraged to apply.",
+          "Funding award notifications will be received in CCP Funding Application located in your OH|ID Account before May 6.",
+          "Once a funding letter is received, STUDENTS must complete the Funding Award Letter Submission Form from UC to submit their funding award letter. UC will email students a link to upload their award letter."
+        ]},
+        {title: "Useful Links", bullets: [
+          {text: "Ohio Department of Higher Education", url: "https://highered.ohio.gov/initiatives/access-acceleration/college-credit-plus/students-families/01-ccp-students-families"},
+          {text: "University of Cincinnati", url: "https://www.uc.edu/aas/ccp.html"}
+        ]}
+      ]
+    },
     ap: placeholderSection("Advanced Placement (AP)", "AP courses at Moeller and how AP credit transfers."),
     choosing: placeholderSection("Choosing between CCP and AP", "Which option fits your goals and schedule.")
   }
@@ -511,6 +570,7 @@ YEARS["act-sat"] = {
       navLabel: "Test Prep Programs & Tutoring",
       title: "Test prep programs & tutoring",
       desc: "Classes and tutoring in the Cincinnati area and online. Check each program's current schedule and cost.",
+      disclaimer: "Moeller does not endorse or recommend any test prep program or tutor over another. These resources are listed for information only.",
       items: [
           {title:"Academic Insights (Kathleen Kuhn)", desc:"ACT & SAT. Classroom and individual tutoring. Colerain area. Phone: 513-385-5196.", url:"http://www.academic-insights.com"},
           {title:"ACE Test Prep", desc:"ACT. In person, with individual and group classes, including an ACT class at Moeller.", url:"https://www.acetestprepcincy.com/events/2024-25-session-3-moeller"},
@@ -605,11 +665,6 @@ YEARS["career-exploration"] = {
       note: "Placeholder",
       desc: "Job shadowing, internships, and summer programs.",
       items: [
-        {title:"LinkedUp Connect", desc:"Moeller’s LinkedUp Connect platform, where students build a profile that local businesses see when offering “experienceships.”", bullets:[
-          {label:"How to get there:", text:"MoeCampus → Resources → Counseling → LinkedUp Connect. Click Login, choose Student, then “Login with Microsoft.” Every student already has an account."},
-          {label:"What to complete:", text:"The required profile fields (marked *), your graduation year, your top five skills, the central application, and a resume or cover letter."},
-          "Then complete the Junior Achievement Career Assessment at the top of your Workspace page."
-        ]},
         {title:"Resource title", desc:"Placeholder — a one-line description of this resource.", url:"#"}
       ]
     }
@@ -695,7 +750,9 @@ YEARS["financial-aid"] = {
           ]}
       ],
       items: [
-        {title:"Sticker price vs. what you actually pay", desc:"Your net price is the cost of attendance minus grants and scholarships. That's the number to compare, and every college has a net price calculator that estimates it for your family.", url:"https://collegecost.ed.gov/net-price"}
+        {title:"Sticker price vs. what you actually pay", desc:"Your net price is the cost of attendance minus grants and scholarships. That's the number to compare, and every college has a net price calculator that estimates it for your family.", url:"https://collegecost.ed.gov/net-price", bullets:[
+          {text:"Niche True Cost", url:"https://www.niche.com/truecost/"}
+        ]}
       ]
     },
     byGrade: {

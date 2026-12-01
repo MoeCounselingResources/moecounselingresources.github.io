@@ -124,8 +124,12 @@
   }
   const has = (grade, id) => state.courses.some(c => c.grade === grade && c.id === id);
   const inPlan = id => state.courses.find(c => c.id === id) || null;
+  /* rows the counseling office has made unavailable in a grade (COURSE_RULES.notOfferedByGrade, e.g. Social Studies in 9th grade) */
+  const NOT_OFFERED = (R && isObj(R.notOfferedByGrade) ? R.notOfferedByGrade : {});
+  const rowBlocked = (grade, rowKey) => Array.isArray(NOT_OFFERED[grade]) && NOT_OFFERED[grade].includes(rowKey);
   function addCourse(grade, id, quiet){
     const c = byId[id]; if(!c) return false;
+    if(rowBlocked(grade, rowOf(c))){ if(!quiet) setStatus(fmt(T.grid.notOffered, {subject:(ROWS.find(r => r.key === rowOf(c)) || {}).label || rowOf(c), grade:gradeName(grade)}), true); return false; }
     if(has(grade, id)){ if(!quiet) setStatus(fmt(T.grid.duplicate, {course:c.title, grade:gradeName(grade)})); return false; }
     state.courses.push({grade, id});
     if(!quiet) setStatus(fmt(T.grid.added, {course:c.title, grade:gradeName(grade)}));
@@ -217,8 +221,10 @@
   function programsHtml(){
     const progs = Array.isArray(R.programs) ? R.programs.filter(isObj) : [];
     const item = (title, page, body) => '<details class="cp-acc"><summary><span class="cp-acc-t">' + esc(title) + '</span>' + (typeof page === 'number' ? ' <span class="cp-page">' + esc(fmt(T.programs.page, {n:page})) + '</span>' : '') + '</summary><div class="cp-acc-b">' + body + '</div></details>';
+    const extras = p => (Array.isArray(p.items) ? p.items.filter(isObj).map(x => '<div class="cp-sub"><h4>' + (typeof x.link === 'string' && /^https:\/\//.test(x.link) ? '<a href="' + escA(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title || '') + '</a>' : esc(x.title || '')) + '</h4>' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>').join('') : '') +
+      (isObj(p.download) && typeof p.download.file === 'string' && p.download.file ? '<section class="at-sheet cp-sheet-dl"><span class="at-sheet-icon" aria-hidden="true">XLSX</span><div><h5>' + esc(p.download.title || '') + '</h5>' + (p.download.disclaimer ? '<p>' + esc(p.download.disclaimer) + '</p>' : '') + '</div><a class="tool-btn gold" href="' + escA(p.download.file) + '" download>' + esc(T.programs.download) + '</a></section>' : '');
     let h = '<div class="cp-accs">' + progs.map(p => item(p.title || '', p.page, '<p>' + esc(p.summary || '') + '</p>' +
-      (typeof p.link === 'string' && /^https:\/\//.test(p.link) ? '<p><a href="' + escA(p.link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escA(T.programs.link + ': ' + (p.title || '')) + '">' + esc(T.programs.link) + '</a></p>' : ''))).join('');
+      (typeof p.link === 'string' && /^https:\/\//.test(p.link) ? '<p><a href="' + escA(p.link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escA(T.programs.link + ': ' + (p.title || '')) + '">' + esc(T.programs.link) + '</a></p>' : '') + extras(p))).join('');
     if(isObj(R.registration) && strList(R.registration.steps).length) h += item(T.accordion.registrationTitle, typeof R.registration.page === 'number' ? R.registration.page : null, '<ol class="cp-steps">' + strList(R.registration.steps).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>');
     const hub = hubHtml(); if(hub) h += item(T.accordion.hubTitle, null, '<p class="cp-hint">' + esc(T.pathways.hubIntro) + '</p>' + hub);
     return h + '</div>';
@@ -348,7 +354,9 @@
           items.map(e => chipHtml(g, byId[e.id], !!fl.keys[g + ':' + e.id])).join('') +
           pend.map(p => '<button type="button" class="cp-choose" data-act="choose" data-pend="' + escA(p.key) + '" aria-label="' + escA(fmt(T.grid.chooseLabel, {label:p.label, grade:gradeName(g)})) + '">' + esc(fmt(T.grid.choose, {label:p.label})) + '</button>').join('') +
           (isPE && state.waiver && !items.length ? '<span class="cp-waived">' + esc(T.grid.waiverCell) + '</span>' : '') +
-          '<button type="button" class="cp-add" data-act="add" data-grade="' + g + '" data-row="' + escA(r.key) + '" aria-label="' + escA(fmt(T.grid.addLabel, {subject:r.label, grade:gradeName(g)})) + '">' + esc(T.grid.add) + '</button></div></td>';
+          (rowBlocked(g, r.key)
+            ? '<span class="cp-na"><span class="cp-vh">' + esc(fmt(T.grid.notOffered, {subject:r.label, grade:gradeName(g)})) + '</span><span aria-hidden="true">&ndash;</span></span>'
+            : '<button type="button" class="cp-add" data-act="add" data-grade="' + g + '" data-row="' + escA(r.key) + '" aria-label="' + escA(fmt(T.grid.addLabel, {subject:r.label, grade:gradeName(g)})) + '">' + esc(T.grid.add) + '</button>') + '</div></td>';
       });
       const minTxt = isPE && state.waiver ? T.grid.waiverCell : (r.key === OTHER ? T.sheet.empty : num(row.need));
       h += '<td class="cp-col-min">' + esc(minTxt) + '</td><td class="cp-col-tot">' + esc(num(row.have)) + '</td><td class="cp-col-status">' + (st ? dotHtml(st, dotLabel(st, lab.main, rowNeeds(r.key, calc))) : '<span class="cp-vh">' + esc(T.status.noneLabel) + '</span><span aria-hidden="true">' + esc(T.status.none) + '</span>') + '</td></tr>';
@@ -578,6 +586,7 @@
     const items = CAT.filter(c => {
       if(picker.only) return picker.only.includes(c.id);
       if(picker.dept && c.dept !== picker.dept && !c.alsoDepts.includes(picker.dept)) return false;
+      if(rowBlocked(picker.grade, rowOf(c))) return false;
       if(picker.eligible && c.grades.length && !c.grades.includes(picker.grade)) return false;
       if(picker.onlyRow && rowOf(c) !== picker.row) return false;
       if(q && c.title.toLowerCase().indexOf(q) < 0) return false;

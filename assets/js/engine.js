@@ -87,6 +87,9 @@ function cardBandHtml(item, itemIdx, sectionOffset, sectionTitle){
   return `<div class="rc-band rc-${band}" data-icon="${icon}" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CARD_ICONS[icon] || CARD_ICONS.star}</svg></div>`;
 }
 
+/* a section's desc may hold several paragraphs, separated by a blank line (\n\n) */
+function descHtml(d){ return String(d).split('\n\n').map(t => `<p class="section-desc">${escapeHtml(t)}</p>`).join(''); }
+
 function escapeHtml(str){
   const div = document.createElement('div');
   div.textContent = str;
@@ -324,7 +327,7 @@ function renderSectionBody(s, year, key){
         <div class="card-panel-body" id="${pid}" hidden>${inner}</div>
       </div>`;
     }).join('');
-    const tipHtml = item.tip ? `<div class="card-tip">${item.tip.label ? `<strong>${escapeHtml(item.tip.label)}</strong> ` : ''}${escapeHtml(item.tip.text)}</div>` : '';
+    const tipHtml = (item.tips || (item.tip ? [item.tip] : [])).map(t => `<div class="card-tip">${t.label ? `<strong>${escapeHtml(t.label)}</strong> ` : ''}${escapeHtml(t.text)}</div>`).join('');
     const goLabel = item.go || (goLabels && item.url && !isExternal(item.url) ? `Go to ${item.title}` : '');
     if(compactCards){
       // Balanced layout: facts stay with the summary; links sit in a footer pinned to the bottom of the card.
@@ -417,7 +420,8 @@ function renderSectionBody(s, year, key){
   const visualsHtml = (s.visuals && typeof renderFaVisuals === 'function') ? renderFaVisuals(s.visuals, `${year}-${key}`) : '';
   // section.widget: a small interactive tool drawn by assets/js/concordance.js on pages that load it (ACT/SAT).
   const widgetHtml = (s.widget && typeof renderPageWidget === 'function') ? renderPageWidget(s.widget) : '';
-  return `${visualsHtml}${datesHtml}${timelineHtml}${tableHtml}${toolHtml}<div class="resource-grid${s.stacked ? ' stacked' : ''}${compactCards ? ' compact' : ''}">${cards}</div>${widgetHtml}`;
+  const disclaimerHtml = s.disclaimer ? `<p class="sec-disclaimer">${escapeHtml(s.disclaimer)}</p>` : '';
+  return `${disclaimerHtml}${visualsHtml}${datesHtml}${timelineHtml}${tableHtml}${toolHtml}<div class="resource-grid${s.stacked ? ' stacked' : ''}${compactCards ? ' compact' : ''}">${cards}</div>${widgetHtml}`;
 }
 
 /* A small support card under a checklist item (item.card). Counselor rows come from COUNSELORS (house roles). */
@@ -581,10 +585,11 @@ function renderIndexContent(year, key){
   content.toggleAttribute('data-accent', !!y.accentCards);
   content.innerHTML = `
     <h2>${escapeHtml(s.title)}</h2>
-    ${s.desc ? `<p class="section-desc">${escapeHtml(s.desc)}</p>` : ''}
+    ${s.desc ? descHtml(s.desc) : ''}
+    ${s.resourcesFirst && s.resources && s.type !== 'activitiesGuide' && s.type !== 'essayPrompts' ? `<div class="ag-widget">${agResourcesHtml(s.resources, s)}</div>` : ''}
     ${renderSectionBody(s, year, key)}
     ${s.guide ? renderGuideWidget(s.guide) : ''}
-    ${s.resources && s.type !== 'activitiesGuide' && s.type !== 'essayPrompts' ? `<div class="ag-widget">${agResourcesHtml(s.resources, s)}</div>` : ''}
+    ${!s.resourcesFirst && s.resources && s.type !== 'activitiesGuide' && s.type !== 'essayPrompts' ? `<div class="ag-widget">${agResourcesHtml(s.resources, s)}</div>` : ''}
     ${s.links ? sectionLinksHtml(s) : ''}
   `;
   const mgQueue = PENDING_MINI_GUIDES.slice();
@@ -903,7 +908,7 @@ function renderSections(year){
           <span class="chevron" aria-hidden="true">⌄</span>
         </div>
         <div class="section-body">
-          ${s.desc ? `<p class="section-desc">${escapeHtml(s.desc)}</p>` : ''}
+          ${s.desc ? descHtml(s.desc) : ''}
           ${body}
         </div>
       </div>

@@ -185,21 +185,12 @@ const SELF_DISCOVERY = {
               ]
             },
             {
-              id: "weekplan", title: "Weekly Game Plan", minutes: "15–20 min",
-              why: "A good plan isn't packed. It has room for work, for rest, and for the stuff that gets squeezed out. Sketch your week, then watch the film on last week.",
-              blocks: [
-                { type: "table", id: "week", label: "My week",
-                  hint: "Locked in: things that happen no matter what (class, practice, work). Study block: when you'll work. Downtime: when you'll recharge.",
-                  columns: [
-                    { key: "day", label: "Day" },
-                    { key: "locked", label: "Locked in" },
-                    { key: "study", label: "Study block" },
-                    { key: "down", label: "Downtime" }
-                  ],
-                  rowLabels: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
-                { type: "text", id: "film", label: "Film session: where did time slip away last week?", rows: 3 },
-                { type: "text", id: "change", label: "One change I'll try this week", rows: 2 }
-              ]
+              // MOVED to How to Learn, Module 10 (Planning and organization). Its saved answers (answers.weekplan) are still
+              // read there, so keep this id. "moved" makes this a short card that links to the new home.
+              id: "weekplan", title: "Weekly Game Plan",
+              moved: { text: "The Weekly Game Plan now lives in How to Learn, under Planning and Organization. If you already started one here, it is saved and shows up there.",
+                       linkText: "Open the Weekly Game Plan", href: "how-to-learn-executive.html#gameplan" },
+              blocks: []
             }
           ]
         },

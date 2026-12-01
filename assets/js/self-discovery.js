@@ -106,7 +106,7 @@
         <aside class="sd-side">
           <div class="sd-progress">
             <div class="sd-ptext" id="sd-ptext"></div>
-            <div class="sd-bar" id="sd-bar" role="progressbar" aria-label="Exercises done" aria-valuemin="0" aria-valuemax="${list.length}"><span id="sd-fill"></span></div>
+            <div class="sd-bar" id="sd-bar" role="progressbar" aria-label="Exercises done" aria-valuemin="0" aria-valuemax="${list.filter(e => !e.moved).length}"><span id="sd-fill"></span></div>
           </div>
           <div class="sd-jump">
             <label class="tool-label" for="sd-jump">${esc(D.jumpLabel)}</label>
@@ -148,7 +148,7 @@
     refreshProgress();
   }
   function refreshProgress(){
-    const list = flat(cur.track);
+    const list = flat(cur.track).filter(e => !e.moved);   // an exercise that moved elsewhere (e.moved) is not counted
     const n = list.filter(e => state.done[e.id]).length;
     const txt = document.getElementById('sd-ptext');
     if(!txt) return;
@@ -340,6 +340,21 @@
     const e = list[i];
     const next = list[i + 1];
     const done = !!state.done[e.id];
+    if(e.moved){   // a short card that points to the exercise's new home (no blocks, no close-out, no Done button)
+      document.getElementById('sd-main').innerHTML = `
+        <article class="sd-ex sd-card">
+          <header class="sd-xhero">
+            <p class="sd-eyebrow">${esc(e.section)}</p>
+            <h2 class="sd-h" id="sd-h" tabindex="-1">${esc(e.title)}</h2>
+            <div class="sd-why">${paras(e.moved.text || '')}</div>
+          </header>
+          <div class="sd-xbody">
+            <p class="sd-linkp"><a class="tool-btn gold" href="${esc(e.moved.href)}">${esc(e.moved.linkText)}</a></p>
+            <div class="sd-foot">${next ? `<a class="sd-next" href="#${esc(next.id)}">Next: ${esc(next.title)} →</a>` : `<a class="sd-next" href="#summary">See all my answers →</a>`}</div>
+          </div>
+        </article>`;
+      return;
+    }
     document.getElementById('sd-main').innerHTML = `
       <article class="sd-ex sd-card">
         <header class="sd-xhero">
@@ -396,7 +411,7 @@
     return out;
   }
   function summaryData(){
-    return flat(cur.track).map(e => ({e, answers:exerciseAnswers(e)})).filter(x => x.answers.length || state.done[x.e.id]);
+    return flat(cur.track).map(e => ({e, answers:exerciseAnswers(e)})).filter(x => !x.e.moved && (x.answers.length || state.done[x.e.id]));
   }
   function renderSummary(){
     const data = summaryData();

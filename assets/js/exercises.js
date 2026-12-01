@@ -393,8 +393,7 @@
         <div data-meter>${B.premortem.meter(d, s)}</div>
         <div data-rounds>${B.premortem.rounds(d, s)}</div>
         <button type="button" class="tool-btn secondary" data-act="addround">${esc(d.addRound)}</button>
-        <p class="ex-links">${d.links.map(l => `<a class="ex-link" href="${esc(l.href)}">${esc(l.text)}</a>`).join(' · ')}</p>
-        <details class="ex-details"><summary>${esc(d.counselorTitle)}</summary><p>${esc(d.counselorNote)}</p></details>`;
+        <p class="ex-links">${d.links.map(l => `<a class="ex-link" href="${esc(l.href)}">${esc(l.text)}</a>`).join(' · ')}</p>`;
     },
     latest(s){ for(let i = s.rounds.length - 1; i >= 0; i--){ const n = parseInt(s.rounds[i].surprise, 10); if(n >= 1 && n <= 10) return n; } return 0; },
     meter(d, s){

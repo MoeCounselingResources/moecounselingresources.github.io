@@ -200,7 +200,7 @@ YEARS.senior = {
         type: "responsibilities",
         groups: [
           {title:"How Colleges Respond", body:"Early applications come back one of three ways: accepted, deferred (reconsidered in Regular Decision), or denied."},
-          {title:"May 1st Decision Day", body:"By law, every student has until May 1 to deposit. A school can't require an earlier deposit unless you applied and were accepted through Early Decision."}
+          {title:"May 1st Decision Day", body:"May 1 is the standard National Candidates Reply Date across the country. While not legally mandated, most institutions honor this deadline for non-binding applications (Regular Decision and Early Action), allowing students time to compare financial aid offers. The primary exception is binding Early Decision, which requires an earlier deposit upon acceptance."}
         ]
       },
       moreEssentials: {
@@ -303,8 +303,8 @@ YEARS.senior = {
         ]
       },
       responsibilities: {
-        navLabel: "Student Responsibilities",
-        title: "Student Responsibilities",
+        navLabel: "Student Action Items",
+        title: "Student Action Items",
         note: "",
         type: "responsibilities",
         groups: [
@@ -328,7 +328,7 @@ YEARS.senior = {
             ]
           },
           {
-            title: "Parent Responsibilities",
+            title: "Parent Action Items",
             items: [
               "[Content to come]"
             ]
@@ -450,6 +450,7 @@ YEARS.senior = {
         ]
       },
       testing: {
+        resourcesFirst: true,   // the Test dates list shows at the top of this section
         navLabel: "Testing Resources",
         title: "Testing Resources",
         note: "Wrapping up",

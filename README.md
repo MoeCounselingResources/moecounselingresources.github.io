@@ -200,3 +200,9 @@ Each fall, once the new FAFSA opens:
 - Check `cssProfile` for each school in `assets/data/popular-colleges.js` against
   College Board's participating list. College Board blocks automated access, so
   this check is done by hand.
+
+## December 2026 batch: new files and options
+- `assets/data/htl-gameplan.js` and `assets/js/htl-gameplan.js`: the Weekly Game Plan card on How to Learn > Planning & Organization. It uses `window.HTL_EXTRAS[moduleId]`, a hook in `assets/js/how-to-learn.js` for extra tool cards. Its saved data still uses the Self-Discovery key (`answers.weekplan`), so do not change that key.
+- Self-Discovery: an exercise with a `moved: { text, linkText, href }` field shows a short pointer card and is left out of progress and "My answers".
+- Course Planner: `notOfferedByGrade` in `assets/data/course-rules.js` hides subjects from a grade (9th grade has none for Social Studies and Financial Literacy). A program in `programs` can have `items` (extra titled lines with optional links) and `download` (title, file, disclaimer); the download shows only when `file` is filled in.
+- Page sections can use `disclaimer` (a quiet note under the intro), `resourcesFirst: true` (show Test Dates and similar resources above the cards), `tips` on a card (several callouts), and a multi-paragraph `desc` (separate paragraphs with a blank line).

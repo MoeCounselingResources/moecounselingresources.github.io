@@ -85,6 +85,8 @@
       '</ul></section>';
     h += '<section class="htl-sec" id="idea"><h2>' + esc(M.idea) + '</h2><p>' + esc(X.idea.text) + '</p><div class="htl-example"><strong>' + esc(X.idea.exampleLabel) + ':</strong> ' + esc(X.idea.example) + '</div></section>';
     h += '<section class="htl-sec htl-zone" id="try"><h2>' + esc(M.try) + '</h2><div id="htl-interactive"></div></section>';
+    const extra = window.HTL_EXTRAS && window.HTL_EXTRAS[X.id];   // an extra tool card after "Try it" (Module 10's Weekly Game Plan)
+    if(extra) h += '<section class="htl-sec htl-extra" id="gameplan"><div id="htl-extra"></div></section>';
     h += '<section class="htl-sec htl-week" id="week"><h2>' + esc(M.week) + '</h2><div class="htl-gold htl-task"><span class="htl-task-tag">' + esc(M.taskTag) + '</span><p>' + esc(X.week) + '</p></div></section>';
     h += '<section class="htl-sec" id="supports"><h2>' + esc(M.supports) + '</h2><ul class="htl-list">' + X.supports.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>';
     h += '<section class="htl-sec" id="research"><h2>' + esc(M.research) + '</h2><details class="htl-details"><summary><span class="htl-sum-tag">' + esc(M.evidenceWord) + '</span> ' + ids.map(id => esc(EVIDENCE[id].topic) + ': ' + labelHtml(EVIDENCE[id].label)).join(' · ') + '</summary>' +
@@ -113,6 +115,7 @@
     }catch(e){}
     const tool = window.HTL_INTERACTIVES && window.HTL_INTERACTIVES[X.id];
     if(tool) tool(document.getElementById('htl-interactive'));
+    if(extra) extra(document.getElementById('htl-extra'));
   }
 
   if(page === 'hub'){

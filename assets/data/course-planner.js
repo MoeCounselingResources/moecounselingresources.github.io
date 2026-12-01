@@ -99,6 +99,7 @@ const COURSE_PLANNER_TEXT = {
     removed: "Removed {course} from {grade}.",
     added: "Added {course} to {grade}.",
     duplicate: "{course} is already in your plan for {grade}.",
+    notOffered: "{subject} is not offered in {grade}.",      // shown in the grid cell (hidden text) and when an Add is refused
     yearTotal: "Credits this year",
     yearTotalRow: "Total credits per year",
     yearMin: "Minimum of {n} credits",
@@ -245,6 +246,7 @@ const COURSE_PLANNER_TEXT = {
     intro: "Some plans aim at more than the diploma. Each item names its Curriculum Guide page.",
     page: "p. {n}",
     link: "Open the state's page",
+    download: "Download the spreadsheet",
     levelsTitle: "Levels explained",
     apFee: "AP exam fee",
     ccp: "College Credit Plus",

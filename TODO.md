@@ -31,3 +31,14 @@
   - Guide 6 counselor link — update to a dedicated contact page if one is built.
   - Approve the book list in assets/data/parent-education.js → "books".
   - Add parent nights in assets/data/parent-education.js → "sessions" (the section stays hidden while the list is empty).
+
+## December 2026 batch: needs your input
+- NCAA Core GPA spreadsheet: send the file, then put its path in `download.file` on the `ncaa` entry in assets/data/course-rules.js (the download stays hidden while `file` is empty). Never commit the source xlsx other than the one meant for download.
+- Class of 2029 Future Focus > "Career Research Tools": the links under it still point to the old college research tools. Send the career research links to use.
+- CCP section (assets/data/topics.js → ccp-ap → ccp): where the supplied content named a form, office or site without a URL, it shows as plain text. Send those URLs if you want links.
+- Weekly Game Plan: now in How to Learn > Planning & Organization (assets/data/htl-gameplan.js). It reads the same saved answers as before (key `moeller-self-discovery-v1`, `answers.weekplan`). Clearing it in the new place also clears the old "done" mark.
+- Placeholders still on the site (each needs real content or a decision to hide): Class of 2029 > Career Exploration > Exploring Careers; Juniors and Seniors "Study skills" Exploration cards (junior.js, senior.js); College Counseling > Announcements from School Counseling (assets/data/hubs.js); College Exploration > Researching Colleges and Building Your List (topics.js); Scholarship & Award Reporting Microsoft Form (senior.js, `formUrl: "#"`); Parent Action Items "[Content to come]" (senior.js).
+- Parent Action Items (Seniors): still "[Content to come]". Send the wording.
+- "Student Application Responsibilities" and "Counselor Responsibilities" headings were NOT renamed (only the two you listed). Say if they should become "Action Items" too.
+- Tutors (assets/data/academic-support.js → `tutors.cards`): to add Kristen Nay, send the subject(s) and when and where she tutors. Each card is `{ title, text }`.
+- Financial Aid > Scholarships: no scholarship search or database links are listed yet beyond BigFuture and Fastweb names. Send the ones to add.

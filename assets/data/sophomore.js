@@ -35,8 +35,8 @@ YEARS.sophomore = {
         ]
       },
       research: {
-        navLabel: "College Research",
-        title: "College research tools",
+        navLabel: "Career Research",
+        title: "Career research tools",
         note: "Exploring, not deciding",
         desc: "Low-pressure ways to start noticing what you like.",
         items: [
@@ -147,7 +147,7 @@ YEARS.sophomore = {
       sections: {
         studySkills: {
           title: "Study skills for sophomore year",
-          note: "Placeholder",
+          note: "",
           desc: "Replace these with sophomore-specific study tips.",
           items: [
             {title:"Building a weekly study routine", desc:"Placeholder — a simple routine that sticks.", url:"study-tips.html"},

@@ -2710,3 +2710,6 @@ body[data-kind="landing"] .door p{max-width:none;}
 .gallery-grid figure.portrait img{aspect-ratio:auto; height:auto;}   /* tall phone photos are shown whole, not cropped to 4:3 */
 @media (max-width:999px){ .gallery-grid{grid-template-columns:repeat(2, minmax(0, 1fr));} }
 @media (max-width:599px){ .gallery-grid{grid-template-columns:minmax(0, 1fr);} }
+
+/* a quiet note at the top of a section (section.disclaimer in a data file) */
+.sec-disclaimer{margin:0 0 16px; padding:8px 14px; max-width:var(--read-max); font-size:0.9rem; line-height:1.45; color:var(--slate); background:var(--paper-soft); border-left:4px solid var(--sky); border-radius:0 8px 8px 0;}
