@@ -115,6 +115,17 @@ and commit.
 
 From then on, every commit to GitHub updates the live site automatically in about a minute.
 
+## Visit counting (GoatCounter)
+
+Every HTML page ends with this line, just before `</body>`. **Every new page needs it too:**
+
+```html
+<script data-goatcounter="https://moellercounselor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+```
+
+There is no shared template, so each page carries its own copy. Do not add it twice to a page.
+`assets/js/calc-tracking.js` (the two calculators) can also load GoatCounter, but only if a code is typed into it. It is empty, so it does nothing. Leave it empty, or the calculator pages would count visits twice.
+
 ## Previewing on your computer
 
 Double-clicking an HTML file works for a quick look. For an exact preview,
@@ -205,4 +216,6 @@ Each fall, once the new FAFSA opens:
 - `assets/data/htl-gameplan.js` and `assets/js/htl-gameplan.js`: the Weekly Game Plan card on How to Learn > Planning & Organization. It uses `window.HTL_EXTRAS[moduleId]`, a hook in `assets/js/how-to-learn.js` for extra tool cards. Its saved data still uses the Self-Discovery key (`answers.weekplan`), so do not change that key.
 - Self-Discovery: an exercise with a `moved: { text, linkText, href }` field shows a short pointer card and is left out of progress and "My answers".
 - Course Planner: `notOfferedByGrade` in `assets/data/course-rules.js` hides subjects from a grade (9th grade has none for Social Studies and Financial Literacy). A program in `programs` can have `items` (extra titled lines with optional links) and `download` (title, file, disclaimer); the download shows only when `file` is filled in.
-- Page sections can use `disclaimer` (a quiet note under the intro), `resourcesFirst: true` (show Test Dates and similar resources above the cards), `tips` on a card (several callouts), and a multi-paragraph `desc` (separate paragraphs with a blank line).
+- Page sections can use `disclaimer` (a quiet note under the intro), `tips` on a card (several callouts), and a multi-paragraph `desc` (separate paragraphs with a blank line).
+- Self-Discovery: a block with `type: "repeat"` shows a set of boxes the student can repeat ("Add another" and "Delete"). Used by Beyond the Hours. `fields` are the boxes; keep the field keys, since older saved answers use them.
+- Sections of type `responsibilities` can use `steps` in a group: an optional `intro` sentence plus a numbered list of `{title, text, links}` (used by Parent Action Items and College Exploration). A group with no `title` shows no heading.

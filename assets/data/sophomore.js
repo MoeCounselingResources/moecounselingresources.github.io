@@ -40,11 +40,10 @@ YEARS.sophomore = {
         note: "Exploring, not deciding",
         desc: "Low-pressure ways to start noticing what you like.",
         items: [
-          {title:"What makes a good college fit", desc:"Size, location, and program basics — the vocabulary you'll need later.", url:"popular-colleges.html", go:"Go to Moeller Popular Colleges", bullets:[
-            {text:"College Visit 101: Tips & Questions", url:"college-exploration.html#visitGuide"}
-          ], panels:[
-            {text:"Moeller Popular Colleges shows the schools Moeller students apply to most, with test ranges, deadlines, and requirements. College Visit 101 shows what to look for and what to ask when you visit a campus."}
-          ]},
+          {title:"My Next Move: Interest Profiler", desc:"A free quiz about what you like to do that suggests careers matching your interests. From the U.S. Department of Labor; takes about 10–20 minutes.", url:"https://www.mynextmove.org/explore/ip"},
+          {title:"My Next Move", desc:"Look up any career to see what the job is like, the skills it needs, and what it pays. Covers over 900 careers.", url:"https://www.mynextmove.org/"},
+          {title:"Occupational Outlook Handbook", desc:"The government's career guide: typical duties, work setting, training needed, median pay, and the job outlook for the next ten years.", url:"https://www.bls.gov/ooh/"},
+          {title:"OhioMeansJobs (Grades 9–12)", desc:"Ohio's free career site for high schoolers. Helps you use your strengths and interests to plan your future career and education.", url:"https://ohiomeansjobs.ohio.gov/for-students/9-12-career-advising-resources"},
           {title:"Exploring career interests", desc:"Tools that connect interests and strengths to possible fields of study.", url:"career-exploration.html#assessments", go:"Go to Career Exploration assessments", panels:[
             {text:"Log in to SCOIR and take the Career Interest Assessment (what you like to do) and PrinciplesYou (how you think, work, and interact with others). The Career Exploration page explains both."}
           ]},

@@ -2713,3 +2713,10 @@ body[data-kind="landing"] .door p{max-width:none;}
 
 /* a quiet note at the top of a section (section.disclaimer in a data file) */
 .sec-disclaimer{margin:0 0 16px; padding:8px 14px; max-width:var(--read-max); font-size:0.9rem; line-height:1.45; color:var(--slate); background:var(--paper-soft); border-left:4px solid var(--sky); border-radius:0 8px 8px 0;}
+
+/* Parent Action Items: intro sentence + numbered list inside a .resp-box (data: "steps" in senior.js) */
+.resp-box ol.steps-list{margin:12px 0 0; padding-left:1.5em; color:var(--ink-soft); font-size:0.96rem;}
+.resp-box ol.steps-list li{margin-bottom:10px; padding-left:4px; line-height:1.55;}
+.resp-box ol.steps-list li:last-child{margin-bottom:0;}
+.resp-box ol.steps-list li::marker{color:var(--navy); font-weight:700;}
+.resp-box ol.steps-list strong{color:var(--ink);}

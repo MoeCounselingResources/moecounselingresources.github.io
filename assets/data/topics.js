@@ -58,7 +58,19 @@ YEARS["college-exploration"] = {
       lists: ["goldilocks", "liberalArts", "engineering"],
       items: []
     },
-    research: placeholderSection("Researching colleges", "Tools for comparing schools, majors, and costs."),
+    research: {
+      title: "Researching Colleges",
+      desc: "Junior year is when your college search gets real. Start with what matters to you, then dig into schools.",
+      type: "responsibilities",
+      groups: [
+        {steps: [
+          {title: "Start in SCOIR.", text: "Use the college search to filter by size, location, majors, and cost. Save the schools that look interesting."},
+          {title: "Look past the name.", text: "Check each school's majors, class sizes, and what graduates go on to do. Use the net price calculator to see what it would actually cost your family."},
+          {title: "Meet college reps.", text: "Admissions reps visit Moeller throughout the year. Check the visit schedule and go to the ones that interest you."},
+          {title: "Visit campuses.", text: "Spring break and summer are good times. Take a tour, sit in on a class if you can, and picture yourself there."}
+        ]}
+      ]
+    },
     visits: {
       title: "Campus & rep visits",
       note: "Virtual tours",
@@ -109,7 +121,20 @@ YEARS["college-exploration"] = {
         ]}
       ]
     },
-    list: placeholderSection("Building your list", "Reach, target, and likely schools, and how to balance them.")
+    list: {
+      title: "Building Your List",
+      desc: "A good list has schools where you'd be happy, that you can get into, and that your family can afford.",
+      type: "responsibilities",
+      groups: [
+        {steps: [
+          {title: "Balance your list.", text: "Include reach schools (harder to get into), target schools (a good match), and likely schools (you'll very likely get in)."},
+          {title: "Make sure you'd be happy at your likely schools.", text: "They're not backups. Pick schools you'd actually want to attend."},
+          {title: "Talk about cost at home.", text: "Agree with your parents on a budget before you get attached to a school."},
+          {title: "Meet with your counselor.", text: "Bring your list, and get feedback on fit and balance."},
+          {title: "Have a working list by summer.", text: "That gives you time to start applications early in senior year."}
+        ]}
+      ]
+    }
   }
 };
 
@@ -466,7 +491,7 @@ YEARS["act-sat"] = {
   label: "ACT / SAT",
   blurb: "Moeller's testing recommendations, how to compare SAT and ACT scores, test prep options, and how to send your scores, written for families.",
   layout: "indexed",
-  order: ["recommendations","dates","concordance","prep","prepPrograms","scores","testingResources"],
+  order: ["dates","recommendations","concordance","prep","prepPrograms","scores","testingResources"],
   sections: {
     recommendations: {
       navLabel: "Moeller Testing Recommendations",

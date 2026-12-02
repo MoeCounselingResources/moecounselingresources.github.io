@@ -287,6 +287,38 @@
     return `<fieldset class="sd-block sd-fs" data-block="${esc(b.id)}"><legend class="sd-label">${esc(b.label)}</legend>${hintHtml(b)}<div class="sd-inner">${tableInner(ex, b)}</div></fieldset>`;
   }
 
+  /* repeat: a group of boxes the student can fill in more than once. Value is an array of {fieldKey: text}.
+     Older saves kept one set of boxes as separate answers named after the fields (answers[ex].did, .met, ...).
+     They are shown as the first entry, and moved into the array the first time the student edits. */
+  const repLegacy = (ex, b) => { const a = state.answers[ex] || {}; const o = {}; b.fields.forEach(f => { if(typeof a[f.key] === 'string') o[f.key] = a[f.key]; }); return o; };
+  function repEntries(ex, b){
+    const v = getV(ex, b.id, undefined);
+    if(Array.isArray(v) && v.length) return v;
+    const old = repLegacy(ex, b);
+    return [hasContent(old) ? old : {}];
+  }
+  function repSave(ex, b, arr){
+    const a = answersFor(ex);
+    b.fields.forEach(f => { delete a[f.key]; });   // the old separate answers now live inside the first entry
+    a[b.id] = arr;
+    changed(ex);
+  }
+  function repInner(ex, b){
+    const arr = repEntries(ex, b);
+    const word = b.itemLabel || 'Entry';
+    return arr.map((ent, i) => `
+      <div class="sd-rep" data-rep="${i}">
+        <div class="sd-rep-head"><h3 class="sd-rep-title">${esc(word)} ${i + 1}</h3>
+          ${arr.length > 1 ? `<button type="button" class="tool-btn secondary small sd-rep-del" data-act="delrep" data-b="${esc(b.id)}" data-i="${i}" aria-label="Delete ${esc(lower(word))} ${i + 1}">Delete</button>` : ''}</div>
+        ${b.fields.map(f => `<div class="sd-pp"><label class="tool-label sd-label" for="${uid(ex, b.id + i, f.key)}">${esc(f.label)}</label>
+          <textarea class="tool-textarea" id="${uid(ex, b.id + i, f.key)}" rows="${f.rows || 3}" data-t="rep" data-b="${esc(b.id)}" data-i="${i}" data-k="${esc(f.key)}">${esc((ent && ent[f.key]) || '')}</textarea></div>`).join('')}
+      </div>`).join('') +
+      `<button type="button" class="tool-btn secondary small" data-act="addrep" data-b="${esc(b.id)}">${esc(b.addLabel || 'Add another')}</button>`;
+  }
+  function repBlock(ex, b){
+    return `<div class="sd-block sd-reps" data-block="${esc(b.id)}">${b.label ? `<p class="sd-label">${esc(b.label)}</p>` : ''}${hintHtml(b)}<div class="sd-inner">${repInner(ex, b)}</div></div>`;
+  }
+
   /* script: value is {fieldKey: text}; builds a live sentence */
   function scriptSentence(b, vals, plain){
     return b.template.replace(/\{(\w+)\}/g, (m, k) => {
@@ -318,6 +350,7 @@
       case 'pick': return pickBlock(ex, b);
       case 'perPick': return perPickBlock(ex, b);
       case 'table': return tableBlock(ex, b);
+      case 'repeat': return repBlock(ex, b);
       case 'script': return scriptBlock(ex, b);
       case 'link': return `<p class="sd-linkp"><a class="sd-link" href="${esc(b.href)}">${esc(b.text)}</a></p>`;
       default: return '';
@@ -375,6 +408,13 @@
 
   /* ---------- My answers ---------- */
   function blockAnswer(ex, b){
+    if(b.type === 'repeat'){
+      const arr = repEntries(ex, b);
+      return arr.map((ent, i) => {
+        const lines = b.fields.filter(f => hasContent(ent && ent[f.key])).map(f => `${f.label}: ${String(ent[f.key]).trim()}`);
+        return lines.length ? {label: `${b.itemLabel || 'Entry'} ${i + 1}`, lines} : null;
+      }).filter(Boolean);
+    }
     const v = getV(ex, b.id, null);
     if(!hasContent(v)) return null;
     if(b.type === 'text') return {label:b.label, lines:[String(v).trim()]};
@@ -506,7 +546,7 @@
   function rerenderBlock(b, focusSel){
     const wrap = root.querySelector(`[data-block="${CSS.escape(b.id)}"] .sd-inner`);
     if(!wrap) return;
-    wrap.innerHTML = b.type === 'list' ? listInner(cur.ex, b) : (b.type === 'pick' ? pickInner(cur.ex, b) : tableInner(cur.ex, b));
+    wrap.innerHTML = b.type === 'list' ? listInner(cur.ex, b) : (b.type === 'pick' ? pickInner(cur.ex, b) : (b.type === 'repeat' ? repInner(cur.ex, b) : tableInner(cur.ex, b)));
     if(focusSel){ const f = wrap.querySelector(focusSel); if(f) f.focus(); }
   }
   function refreshPerPicks(pickId){
@@ -534,6 +574,13 @@
       for(let i = 0; i <= r; i++) v.rows[i] = v.rows[i] || {};
       v.rows[r][t.dataset.c] = t.value;
       setV(ex, b, v);
+    } else if(kind === 'rep'){
+      const blk = blockOf(b);
+      const arr = JSON.parse(JSON.stringify(repEntries(ex, blk)));
+      const i = +t.dataset.i;
+      arr[i] = arr[i] || {};
+      arr[i][t.dataset.k] = t.value;
+      repSave(ex, blk, arr);
     } else if(kind === 'pp'){
       const v = Object.assign({}, getV(ex, b, {}));
       v[t.dataset.k] = t.value;
@@ -605,6 +652,20 @@
       arr.push('');
       setV(cur.ex, b.id, arr);
       rerenderBlock(b, `.sd-list li:last-child input`);
+    } else if(act === 'addrep'){
+      const b = blockOf(btn.dataset.b);
+      const arr = JSON.parse(JSON.stringify(repEntries(cur.ex, b)));
+      arr.push({});
+      repSave(cur.ex, b, arr);
+      rerenderBlock(b, `.sd-rep:last-of-type textarea`);
+    } else if(act === 'delrep'){
+      const b = blockOf(btn.dataset.b);
+      const arr = JSON.parse(JSON.stringify(repEntries(cur.ex, b)));
+      const i = +btn.dataset.i;
+      if(hasContent(arr[i]) && !window.confirm('Delete this ' + (b.itemLabel || 'entry').toLowerCase() + '? This can\'t be undone.')) return;
+      arr.splice(i, 1);
+      repSave(cur.ex, b, arr.length ? arr : [{}]);
+      rerenderBlock(b, `.sd-rep textarea`);
     } else if(act === 'addrow'){
       const b = blockOf(btn.dataset.b);
       const v = JSON.parse(JSON.stringify(getV(cur.ex, b.id, {rows:[]})));

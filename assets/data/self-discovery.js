@@ -211,10 +211,15 @@ const SELF_DISCOVERY = {
               id: "beyond", title: "Beyond the Hours", minutes: "20 min",
               why: "Service hours get logged and forgotten. The good part is what happens to you while you're doing it. Take one experience and look at it more closely.",
               blocks: [
-                { type: "text", id: "did", label: "What I did", rows: 3 },
-                { type: "text", id: "met", label: "Who I met", rows: 3 },
-                { type: "text", id: "changed", label: "What changed in me", rows: 3 },
-                { type: "text", id: "next", label: "What's next", rows: 3 }
+                // One reflection per experience; the student can add more. Saved answers from when this was a single set
+                // of four boxes (answers.beyond.did / met / changed / next) show up as Reflection 1. Keep these field keys.
+                { type: "repeat", id: "reflections", itemLabel: "Reflection", addLabel: "Add another reflection",
+                  fields: [
+                    { key: "did", label: "What I did", rows: 3 },
+                    { key: "met", label: "Who I met", rows: 3 },
+                    { key: "changed", label: "What changed in me", rows: 3 },
+                    { key: "next", label: "What's next", rows: 3 }
+                  ] }
               ]
             }
           ]

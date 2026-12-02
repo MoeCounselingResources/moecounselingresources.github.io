@@ -30,10 +30,10 @@ YEARS.senior = {
       {label: "Applications", sections: ["feeWaivers","fallChecklist","applicationFaq","appTracker","appTypes","commonAppGuide","commonAppFaq","activities","preMortem","moreEssentials"]}
     ],
     // Links to sections that moved to the shared Essays page (essays.html) land on the short Essays section.
-    anchorAliases: {essayPrompts:"essays", essayBrainstorm:"essays", writingGuide:"essays", essayGuides:"essays"},
+    anchorAliases: {essayPrompts:"essays", essayBrainstorm:"essays", writingGuide:"essays", essayGuides:"essays", testOptional:"testing"},
     // Balanced cards: equal height per row, links pinned to the bottom (see "Card options" in junior.js).
     compactCards: true,
-    order: ["feeWaivers","fallChecklist","applicationFaq","appTracker","appTypes","exploration","research","commonAppGuide","commonAppFaq","essays","financialAid","decisionInfo","decision","activities","military","scholarshipReporting","preMortem","moreEssentials","responsibilities","testOptional","testing"],
+    order: ["feeWaivers","fallChecklist","applicationFaq","appTracker","appTypes","exploration","research","commonAppGuide","commonAppFaq","essays","financialAid","decisionInfo","decision","activities","military","scholarshipReporting","preMortem","moreEssentials","responsibilities","testing"],
     layout: "indexed",
     sections: {
       exploration: {
@@ -329,8 +329,18 @@ YEARS.senior = {
           },
           {
             title: "Parent Action Items",
-            items: [
-              "[Content to come]"
+            // intro = a sentence above the list. steps = a numbered list: {title (bold), text, links:[{text,url}]}.
+            intro: "Your son leads his college search. Your job is to support him and handle the parts only a parent can do.",
+            steps: [
+              {title: "Talk about money early.", text: "Before your son builds his college list, have an honest conversation about what your family can afford. Use each college's net price calculator to estimate what you would actually pay.", links: [{text: "Financial Aid: Cost & Need", url: "financial-aid.html#cost"}]},
+              {title: "Create your StudentAid.gov account.", text: "You need your own account to sign your part of the FAFSA. Set it up early so it's ready when you need it.", links: [{text: "Financial Aid: FAFSA", url: "financial-aid.html#fafsa"}]},
+              {title: "Complete the FAFSA with your son.", text: "Some colleges also require the CSS Profile. Check each college's financial aid page to see which forms it wants.", links: [{text: "Financial Aid: FAFSA", url: "financial-aid.html#fafsa"}, {text: "Financial Aid: CSS Profile", url: "financial-aid.html#css"}]},
+              {title: "Log in to SCOIR.", text: "You can see your son's college list, applications, and deadlines."},
+              {title: "Keep a family calendar.", text: "Put application, financial aid, and scholarship deadlines where everyone can see them."},
+              {title: "Visit colleges together.", text: "Campus visits help your son compare schools and ask good questions."},
+              {title: "Let him own his applications.", text: "Encourage him, and proofread if he asks. Essays and emails to colleges should be in his own voice. Colleges want to hear from the student."},
+              {title: "Stay in touch with his counselor.", text: "Reach out with questions, or if something at home could affect his school year or his plans."},
+              {title: "Compare financial aid offers before May 1.", text: "Most colleges ask for a decision by then, so look at the real costs side by side.", links: [{text: "Comparing Award Letters", url: "financial-aid.html#compare"}, {text: "How Decisions Work", url: "seniors.html#decisionInfo"}]}
             ]
           },
           {
@@ -422,8 +432,8 @@ YEARS.senior = {
         ]
       },
       preMortem: {
-        navLabel: "Pre-Mortem",
-        title: "The pre-mortem (get your apps in before break)",
+        navLabel: "Pre-Moetem",
+        title: "The Pre-Moetem (get your apps in before break)",
         note: "Saves on your device",
         type: "exercise",
         exercise: "premortem"
@@ -450,7 +460,6 @@ YEARS.senior = {
         ]
       },
       testing: {
-        resourcesFirst: true,   // the Test dates list shows at the top of this section
         navLabel: "Testing Resources",
         title: "Testing Resources",
         note: "Wrapping up",
@@ -517,16 +526,6 @@ YEARS.senior = {
           "Whether it's renewable, and for how many years",
           "Whether you plan to accept and use it"
         ]
-      },
-      testOptional: {
-        navLabel: "Test Optional List",
-        title: "Test-Optional Policies (FairTest)",
-        note: "",
-        desc: "FairTest's full, regularly updated list of test-optional and test-blind colleges nationwide.",
-        type: "callout",
-        body: "FairTest maintains the most complete national list of which colleges require, recommend, or don't consider SAT/ACT scores — updated as schools change their policies each cycle. It's a good second check alongside the school-specific list in Testing Resources.",
-        ctaText: "View the full FairTest list ↗",
-        ctaUrl: "https://fairtest.org/test-optional-list/"
       },
       feeWaivers: {
         navLabel: "App Fee Waivers",

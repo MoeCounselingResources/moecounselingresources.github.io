@@ -249,6 +249,8 @@ function renderSectionBody(s, year, key){
       let inner;
       if(g.body){
         inner = `<p>${escapeHtml(g.body)}</p>`;
+      } else if(g.steps){   // optional intro sentence + a numbered list of {title, text, links:[{text,url}]}
+        inner = (g.intro ? `<p>${escapeHtml(g.intro)}</p>` : '') + `<ol class="steps-list">${g.steps.map(st=>`<li><strong>${escapeHtml(st.title)}</strong> ${escapeHtml(st.text)}${(st.links||[]).map(l=>` <a${linkAttrs(l.url)}>${escapeHtml(l.text)}</a>`).join(' ·')}</li>`).join('')}</ol>`;
       } else if(g.checkable){
         inner = `<ul class="checklist">${g.items.map((item, ii)=>{
           const ck = `crh-check-${year}-${key}-resp${gi}-${ii}`;
@@ -267,7 +269,7 @@ function renderSectionBody(s, year, key){
       }
       return `
       <div class="resp-box">
-        <h3>${escapeHtml(g.title)}</h3>
+        ${g.title ? `<h3>${escapeHtml(g.title)}</h3>` : ''}
         ${inner}
       </div>
     `;
@@ -586,10 +588,9 @@ function renderIndexContent(year, key){
   content.innerHTML = `
     <h2>${escapeHtml(s.title)}</h2>
     ${s.desc ? descHtml(s.desc) : ''}
-    ${s.resourcesFirst && s.resources && s.type !== 'activitiesGuide' && s.type !== 'essayPrompts' ? `<div class="ag-widget">${agResourcesHtml(s.resources, s)}</div>` : ''}
     ${renderSectionBody(s, year, key)}
     ${s.guide ? renderGuideWidget(s.guide) : ''}
-    ${!s.resourcesFirst && s.resources && s.type !== 'activitiesGuide' && s.type !== 'essayPrompts' ? `<div class="ag-widget">${agResourcesHtml(s.resources, s)}</div>` : ''}
+    ${s.resources && s.type !== 'activitiesGuide' && s.type !== 'essayPrompts' ? `<div class="ag-widget">${agResourcesHtml(s.resources, s)}</div>` : ''}
     ${s.links ? sectionLinksHtml(s) : ''}
   `;
   const mgQueue = PENDING_MINI_GUIDES.slice();

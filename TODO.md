@@ -32,13 +32,21 @@
   - Approve the book list in assets/data/parent-education.js → "books".
   - Add parent nights in assets/data/parent-education.js → "sessions" (the section stays hidden while the list is empty).
 
-## December 2026 batch: needs your input
-- NCAA Core GPA spreadsheet: send the file, then put its path in `download.file` on the `ncaa` entry in assets/data/course-rules.js (the download stays hidden while `file` is empty). Never commit the source xlsx other than the one meant for download.
-- Class of 2029 Future Focus > "Career Research Tools": the links under it still point to the old college research tools. Send the career research links to use.
-- CCP section (assets/data/topics.js → ccp-ap → ccp): where the supplied content named a form, office or site without a URL, it shows as plain text. Send those URLs if you want links.
-- Weekly Game Plan: now in How to Learn > Planning & Organization (assets/data/htl-gameplan.js). It reads the same saved answers as before (key `moeller-self-discovery-v1`, `answers.weekplan`). Clearing it in the new place also clears the old "done" mark.
-- Placeholders still on the site (each needs real content or a decision to hide): Class of 2029 > Career Exploration > Exploring Careers; Juniors and Seniors "Study skills" Exploration cards (junior.js, senior.js); College Counseling > Announcements from School Counseling (assets/data/hubs.js); College Exploration > Researching Colleges and Building Your List (topics.js); Scholarship & Award Reporting Microsoft Form (senior.js, `formUrl: "#"`); Parent Action Items "[Content to come]" (senior.js).
-- Parent Action Items (Seniors): still "[Content to come]". Send the wording.
-- "Student Application Responsibilities" and "Counselor Responsibilities" headings were NOT renamed (only the two you listed). Say if they should become "Action Items" too.
-- Tutors (assets/data/academic-support.js → `tutors.cards`): to add Kristen Nay, send the subject(s) and when and where she tutors. Each card is `{ title, text }`.
-- Financial Aid > Scholarships: no scholarship search or database links are listed yet beyond BigFuture and Fastweb names. Send the ones to add.
+## December 2026 batch: still open
+- Exploring Careers placeholder (Class of 2029 > Career Exploration > Exploring Careers, assets/data/topics.js).
+- Study Skills placeholders (Juniors and Seniors "Study skills" Exploration cards: assets/data/junior.js, assets/data/senior.js).
+- College Counseling > Announcements from School Counseling (assets/data/hubs.js): placeholder week and items.
+- Scholarship & Award Reporting: the Microsoft Form link (`formUrl: "#"` in assets/data/senior.js).
+- Scholarship search engines: add them to Financial Aid > Scholarships (assets/data/topics.js). Send the links.
+- Kristen Nay tutor entry (assets/data/academic-support.js → `tutors.cards`): send the subject(s) and when and where she tutors.
+- NCAA Core GPA spreadsheet: send the file, then put its path in `download.file` on the `ncaa` entry in assets/data/course-rules.js (hidden while `file` is empty). Do not commit the source xlsx other than the one meant for download.
+- CCP section (assets/data/topics.js → ccp-ap → ccp): names with no URL show as plain text. Send the URLs if you want links.
+- Common App FAQs rename.
+- Trades section.
+- Military enlisting info.
+- May 1 decisions flow chart.
+- Activities-section AI prompt link.
+- Learning Myths: label key and "Myth: not supported by research" badge are on hold until the wording is confirmed against assets/data/evidence.js.
+- College Exploration > Researching Colleges, item 3: "Check the visit schedule" has no link, because the site has no rep-visit schedule page (visits are posted in SCOIR and on the school TVs). Send a URL if there is one.
+- Test Optional: the "Test Optional List" section is gone and Testing Resources already holds the FairTest link and the "Test Optional: To Submit or Not to Submit" tool. Confirm that nothing else was meant to move.
+- Career Research Tools (sophomore.js): the card "Following colleges without committing" is still there. Say if it should go too.

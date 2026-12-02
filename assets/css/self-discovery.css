@@ -477,3 +477,9 @@
   .sd-close-row label, .sd-close h3{color:#000 !important;}
   .sd-mapwrap{display:none !important;}
 }
+
+/* Repeating entries (type "repeat"), e.g. Beyond the Hours reflections */
+.sd-rep{border:1px solid var(--rule); border-radius:10px; background:var(--paper-soft); padding:14px 16px 6px; margin-bottom:14px;}
+.sd-rep-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
+.sd-rep-title{margin:0; font-size:1rem; color:var(--navy);}
+.sd-reps > .sd-inner > .tool-btn{margin-top:2px;}
