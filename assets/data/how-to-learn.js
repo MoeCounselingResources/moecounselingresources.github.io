@@ -105,6 +105,9 @@ const HOW_TO_LEARN = {
     counselor: "This is general information, not medical or mental-health advice. If studying feels really hard even when you try strategies like these, talk with your counselor."
   },
 
+  // Own badge wording for one topic (the badge keeps its label's look). Keys are ids in evidence.js.
+  badgeText: { styles: "Myth: not supported by research" },
+
   // sources page
   src: {
     title: "Sources",

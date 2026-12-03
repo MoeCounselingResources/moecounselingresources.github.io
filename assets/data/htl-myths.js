@@ -12,6 +12,7 @@ const HTL_MODULE = {
   n: 2,
   title: "Learning myths: styles and illusions of knowing",
   evidence: ["styles", "illusions"],
+  evidenceKey: "How strong is the evidence?",   // shows the label key (the meanings come from the Sources legend in how-to-learn.js) above the myths
   prev: "brain",
   next: "retrieval",
 

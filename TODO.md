@@ -46,7 +46,5 @@
 - Military enlisting info.
 - May 1 decisions flow chart.
 - Activities-section AI prompt link.
-- Learning Myths: label key and "Myth: not supported by research" badge are on hold until the wording is confirmed against assets/data/evidence.js.
 - College Exploration > Researching Colleges, item 3: "Check the visit schedule" has no link, because the site has no rep-visit schedule page (visits are posted in SCOIR and on the school TVs). Send a URL if there is one.
 - Test Optional: the "Test Optional List" section is gone and Testing Resources already holds the FairTest link and the "Test Optional: To Submit or Not to Submit" tool. Confirm that nothing else was meant to move.
-- Career Research Tools (sophomore.js): the card "Following colleges without committing" is still there. Say if it should go too.

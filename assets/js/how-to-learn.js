@@ -14,7 +14,10 @@
   const escA = t => esc(t).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const fmt = (t, o) => Object.keys(o).reduce((s, k) => s.split('{' + k + '}').join(o[k]), t);
   const LABEL_CLASS = { 'Strong': 'strong', 'Moderate': 'moderate', 'Mixed': 'mixed', 'Not supported': 'notsupported' };
-  const labelHtml = label => '<span class="htl-label htl-l-' + (LABEL_CLASS[label] || 'mixed') + '"><span class="htl-label-mark" aria-hidden="true"></span>' + esc(label) + '</span>';
+  // labelHtml(label, text): text (optional) replaces the words on the badge; the look still follows the label (LABEL_CLASS)
+  const labelHtml = (label, text) => '<span class="htl-label htl-l-' + (LABEL_CLASS[label] || 'mixed') + '"><span class="htl-label-mark" aria-hidden="true"></span>' + esc(text || label) + '</span>';
+  // evLabel(id): the badge for one EVIDENCE entry; D.badgeText {id: "words"} can give a topic its own badge wording
+  const evLabel = id => labelHtml(EVIDENCE[id].label, (D.badgeText || {})[id]);
   const safeUrl = u => /^https?:\/\//.test(u) ? u : '#';   // ledger links are used exactly as approved (one is http only)
   const moduleById = id => D.modules.find(m => m.id === id) || null;
   window.HTL = { esc, escA, fmt };
@@ -43,7 +46,7 @@
     h += '<section class="htl-sec" id="modules"><h2>' + esc(D.modulesTitle) + '</h2><ol class="htl-modules">' +
       D.modules.map(m => '<li class="htl-mod' + (m.built ? ' is-built' : ' is-soon') + '"><div class="htl-mod-head"><span class="htl-mod-n" aria-hidden="true">' + m.n + '</span>' +
         (m.built ? '<h3><a href="' + escA(m.file) + '">' + esc(m.title) + '</a></h3>' : '<h3>' + esc(m.title) + ' <span class="htl-soon">' + esc(D.soonLabel) + '</span></h3>') + '</div>' +
-        '<p>' + esc(m.blurb) + '</p><p class="htl-ev">' + esc(D.evidenceLabel) + ' ' + m.evidence.map(id => labelHtml(EVIDENCE[id].label) + ' <span class="htl-topic">' + esc(EVIDENCE[id].topic) + '</span>').join(' · ') + '</p></li>').join('') +
+        '<p>' + esc(m.blurb) + '</p><p class="htl-ev">' + esc(D.evidenceLabel) + ' ' + m.evidence.map(id => evLabel(id) + ' <span class="htl-topic">' + esc(EVIDENCE[id].topic) + '</span>').join(' · ') + '</p></li>').join('') +
       '</ol></section>';
     h += '<section class="htl-sec"><p><a class="htl-biglink" href="how-to-learn-sources.html"><strong>' + esc(D.sourcesLink) + '</strong><span>' + esc(D.sourcesBlurb) + '</span></a></p>' +
       '<p class="htl-privacy">' + esc(D.privacy) + '</p><p class="htl-privacy">' + esc(D.counselor) + '</p></section>';
@@ -80,7 +83,12 @@
     document.title = X.title + ' · Moeller Counseling';
     const ids = X.evidence;
     const primary = EVIDENCE[ids[0]];
-    let h = '<section class="htl-sec htl-quick" id="quick"><h2>' + esc(M.quick) + '</h2><p>' + esc(X.quick.question) + '</p><ul class="htl-choices">' +
+    let h = '';
+    if(X.evidenceKey){   // "How strong is the evidence?" key above the myths; the meanings are read from the Sources legend (D.src.legend)
+      h += '<section class="htl-sec htl-key" id="evkey"><h2>' + esc(X.evidenceKey) + '</h2><ul class="htl-legend">' +
+        D.src.legend.map(l => '<li>' + labelHtml(l.label) + ' ' + esc(l.text) + '</li>').join('') + '</ul></section>';
+    }
+    h += '<section class="htl-sec htl-quick" id="quick"><h2>' + esc(M.quick) + '</h2><p>' + esc(X.quick.question) + '</p><ul class="htl-choices">' +
       X.quick.options.map((o, i) => '<li><button type="button" class="htl-choice" data-i="' + i + '" aria-pressed="false">' + esc(o.text) + '</button><div class="htl-result" role="status" aria-live="polite"></div></li>').join('') +
       '</ul></section>';
     h += '<section class="htl-sec" id="idea"><h2>' + esc(M.idea) + '</h2><p>' + esc(X.idea.text) + '</p><div class="htl-example"><strong>' + esc(X.idea.exampleLabel) + ':</strong> ' + esc(X.idea.example) + '</div></section>';
@@ -89,7 +97,7 @@
     if(extra) h += '<section class="htl-sec htl-extra" id="gameplan"><div id="htl-extra"></div></section>';
     h += '<section class="htl-sec htl-week" id="week"><h2>' + esc(M.week) + '</h2><div class="htl-gold htl-task"><span class="htl-task-tag">' + esc(M.taskTag) + '</span><p>' + esc(X.week) + '</p></div></section>';
     h += '<section class="htl-sec" id="supports"><h2>' + esc(M.supports) + '</h2><ul class="htl-list">' + X.supports.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>';
-    h += '<section class="htl-sec" id="research"><h2>' + esc(M.research) + '</h2><details class="htl-details"><summary><span class="htl-sum-tag">' + esc(M.evidenceWord) + '</span> ' + ids.map(id => esc(EVIDENCE[id].topic) + ': ' + labelHtml(EVIDENCE[id].label)).join(' · ') + '</summary>' +
+    h += '<section class="htl-sec" id="research"><h2>' + esc(M.research) + '</h2><details class="htl-details"><summary><span class="htl-sum-tag">' + esc(M.evidenceWord) + '</span> ' + ids.map(id => esc(EVIDENCE[id].topic) + ': ' + evLabel(id)).join(' · ') + '</summary>' +
       '<p>' + esc(X.research.intro) + '</p>' + ids.map(id => '<p><strong>' + esc(EVIDENCE[id].topic) + '.</strong> ' + esc(EVIDENCE[id].says) + '</p><p class="htl-note">' + esc(EVIDENCE[id].labelNote) + '</p>').join('') +
       (X.research.extra ? '<p>' + esc(X.research.extra) + '</p>' : '') +
       '<h3>' + esc(M.sources) + '</h3><ul class="htl-sources">' + sourcesList(ids) + '</ul><p class="htl-privacy">' + esc(M.reviewed) + ': ' + esc(primary.lastReviewed) + ' · <a href="how-to-learn-sources.html">' + esc(D.sourcesLink) + '</a></p></details></section>';
@@ -120,6 +128,6 @@
 
   if(page === 'hub'){
     // the visual hub (assets/js/htl-hub.js); renderHub above is the plain fallback
-    if(window.HTL_HUB){ setText('htl-title', D.title); setText('htl-intro', D.intro); setBack(D.back); document.title = D.title + ' · Moeller Counseling'; window.HTL_HUB(D, { esc, escA, fmt, labelHtml, byline: window.HTL.byline }); } else renderHub();
+    if(window.HTL_HUB){ setText('htl-title', D.title); setText('htl-intro', D.intro); setBack(D.back); document.title = D.title + ' · Moeller Counseling'; window.HTL_HUB(D, { esc, escA, fmt, labelHtml: (l, t) => labelHtml(l, t), evLabel, byline: window.HTL.byline }); } else renderHub();
   } else if(page === 'sources') renderSources(); else if(page === 'module') renderModule();
 })();
