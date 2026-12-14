@@ -238,8 +238,6 @@ const EXERCISES = {
       { text: "App Tracker", href: "app-tracker.html" },
       { text: "App Fee Waivers", href: "seniors.html#feeWaivers" }
     ],
-    counselorTitle: "A note for counselors",
-    counselorNote: "Run it as a group in a senior meeting. Each guy writes one \"what went wrong\" reason on an index card, sort them together, then each picks one fix for this week. A week or two later, ask the group how surprised they'd be now if their apps weren't in by break."
   },
 
   // ---------------------------------------------------------------------

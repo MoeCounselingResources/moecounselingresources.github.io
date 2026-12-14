@@ -64,7 +64,7 @@
 
     /* module cards in two groups */
     const card = m => {
-      const ev = m.evidence.map(id => EVIDENCE[id] ? '<span class="hh-ev">' + labelHtml(EVIDENCE[id].label) + (m.evidence.length > 1 ? ' <span class="htl-topic">' + esc(EVIDENCE[id].topic) + '</span>' : '') + '</span>' : '').join('');
+      const ev = m.evidence.map(id => EVIDENCE[id] ? '<span class="hh-ev">' + (H.evLabel ? H.evLabel(id) : labelHtml(EVIDENCE[id].label)) + (m.evidence.length > 1 ? ' <span class="htl-topic">' + esc(EVIDENCE[id].topic) + '</span>' : '') + '</span>' : '').join('');
       return '<li class="hh-card' + (m.built ? '' : ' is-soon') + '"><div class="hh-block"><span class="hh-ico">' + svg(m.id, 34) + '</span><span class="hh-num" aria-hidden="true">' + m.n + '</span></div>' +
         '<div class="hh-cbody"><h3>' + esc(m.title) + '</h3><p>' + esc(m.blurb) + '</p><div class="hh-meta">' + ev + '<span class="hh-time">' + clock + esc(D.timeLabel) + '</span></div>' +
         (m.built ? '<a class="hh-start" href="' + escA(href(m)) + '" aria-label="' + escA(D.startLabel + ': ' + m.title) + '">' + esc(D.startLabel) + '</a>' : '<span class="htl-soon">' + esc(D.soonLabel) + '</span>') + '</div></li>';

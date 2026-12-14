@@ -188,3 +188,35 @@ body[data-htl-page="module"] .htl-nav a.htl-navlink:hover{transform:translateY(-
 }
 
 @media (max-width:600px){ body[data-htl-page="module"] .htl-zone{padding:14px 10px 4px;} body[data-htl-page="module"] .htl-zone .htl-tool{padding:14px 12px;} }
+
+/* ---------- Module 10: the Weekly Game Plan card (moved from Self-Discovery); tool-card look: colored band + icon, bold title, gold button ---------- */
+.htl-gp-card{border:2px solid var(--navy); border-radius:16px; overflow:hidden; background:var(--paper);}
+.htl-gp-band{display:flex; align-items:center; justify-content:center; height:92px; background:var(--gold); color:var(--navy);}
+.htl-gp-body{padding:20px 24px 24px;}
+.htl-gp-eyebrow{margin:0 0 4px; font-size:0.85rem; font-weight:700; color:var(--slate);}
+.htl-gp-body h2{margin:0 0 8px; font-family:var(--serif); font-weight:800; font-size:clamp(1.4rem, 2.4vw, 1.9rem); border:0; padding:0;}
+.htl-gp-why{max-width:var(--read-max);}
+.htl-gp-fs{border:0; margin:14px 0; padding:0; min-width:0;}
+.htl-gp-scroll{overflow-x:auto;}
+.htl-gp-table{width:100%; border-collapse:collapse; min-width:640px;}
+.htl-gp-table th, .htl-gp-table td{padding:6px 8px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:middle;}
+.htl-gp-table thead th{background:var(--navy); color:#fff; font-size:0.9rem;}
+.htl-gp-table tbody th{white-space:nowrap; color:var(--navy);}
+.htl-gp-table .tool-input{width:100%; min-width:120px;}
+.htl-gp-confirm{margin-top:12px; padding:12px 14px; background:var(--gold-soft); border-left:5px solid var(--gold); border-radius:0 8px 8px 0;}
+.htl-gp-sheet{display:none;}
+@media (max-width:720px){
+  .htl-gp-scroll{overflow:visible;}
+  .htl-gp-table, .htl-gp-table tbody, .htl-gp-table tr, .htl-gp-table th, .htl-gp-table td{display:block; min-width:0;}
+  .htl-gp-table thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+  .htl-gp-table tr{border:1px solid var(--rule); border-radius:10px; padding:8px 10px; margin-bottom:10px;}
+  .htl-gp-table tbody th{border:0; font-size:1.05rem; padding:2px 0 6px;}
+  .htl-gp-table td{border:0; padding:4px 0;}
+  .htl-gp-table td::before{content:attr(data-label); display:block; font-size:0.82rem; font-weight:700; color:var(--slate);}
+}
+@media print{
+  body.htl-gp-printing header, body.htl-gp-printing .hero, body.htl-gp-printing footer, body.htl-gp-printing .htl > .htl-sec:not(#gameplan), body.htl-gp-printing .htl-gp-card, body.htl-gp-printing .htl-nav{display:none !important;}
+  body.htl-gp-printing .htl-gp-sheet{display:block;}
+  .htl-gp-ptable{width:100%; border-collapse:collapse;}
+  .htl-gp-ptable th, .htl-gp-ptable td{border:1px solid #666; padding:6px 8px; text-align:left; vertical-align:top;}
+}

@@ -84,6 +84,7 @@ YEARS.junior = {
         lists: ["goldilocks", "liberalArts", "engineering"],
         // Optional: add more exploration resources here and they show below the lists.
         items: [
+          {title:"College Exploration", desc:"Researching schools, campus visits, and building a balanced list.", url:"college-exploration.html"},
           {title:"Opportunities Board", desc:"College fairs, programs, career exploration, and jobs shared with Moeller counseling.", url:"opportunities.html"}
         ]
       },

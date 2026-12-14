@@ -55,6 +55,7 @@ tr.is-flash > *{animation:cp-flash 2.6s ease-out;}
 .cp-chip-m{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:0.76rem; color:var(--slate);}
 .cp-x{flex:none; width:44px; min-height:44px; border:1px solid var(--cloud); border-radius:0 8px 8px 0; background:var(--paper-soft); color:var(--navy); font-size:1.2rem; line-height:1; cursor:pointer;}
 .cp-x:hover{background:var(--cloud);}
+.cp-na{display:flex; align-items:center; justify-content:center; min-height:44px; color:var(--slate); font-weight:700;}
 .cp-add{min-height:44px; border:1px dashed var(--slate); border-radius:8px; background:var(--paper); color:var(--navy); font:inherit; font-weight:700; font-size:0.84rem; cursor:pointer;}
 .cp-add:hover{background:var(--paper-soft); border-style:solid;}
 .cp-choose{min-height:44px; padding:6px 8px; border:2px solid var(--gold); border-radius:8px; background:var(--paper); color:var(--navy); font:inherit; font-weight:700; font-size:0.84rem; text-align:left; cursor:pointer;}
@@ -306,3 +307,13 @@ body[data-page="course-planner"] .tool-wrap{max-width:var(--page-max);}
   .cp-col-status{width:80px;}
   .cp-table-wrap{scroll-padding-left:172px; scroll-padding-right:92px;}
 }
+
+/* Programs accordion: extra items (linked title + text) and the spreadsheet download slot (shown only when a file is set) */
+.cp-sub{margin:12px 0 0; padding-top:10px; border-top:1px solid var(--rule);}
+.cp-sub h4{margin:0 0 4px; font-size:1rem; color:var(--navy);}
+.cp-sub p{margin:0;}
+.cp-sheet-dl{margin-top:14px;}
+.cp-sheet-dl h5{margin:0 0 3px; font-size:1.02rem; color:var(--paper);}
+.cp-sheet-dl p{margin:0; font-size:0.9rem; color:rgba(255,255,255,0.9);}
+.cp-sheet-dl a.tool-btn{display:inline-block;}
+@media (max-width:640px){ .cp-sheet-dl{grid-template-columns:1fr;} }

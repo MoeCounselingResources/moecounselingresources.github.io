@@ -6,7 +6,7 @@
    the student picks ONE of the ids. A { title:"..." } entry is a course the guide names but the catalog
    does not hold (for example "Organic Chem" on p.60).
 
-   TO UPDATE EACH YEAR: check p.6 (credits and footnotes), p.7-8 (state requirements, honors diplomas,
+   TO UPDATE EACH YEAR: check p.6 (credits and footnotes), p.7-8 (state requirements,
    service hours, NCAA), p.9 (typical plan), p.11 (registration), p.31 and p.39
    (math and science sequences), p.55 (Global Scholars), pp.56-57 (hub charts), pp.58-61 (pathways),
    p.64 (PE waiver sports list). Keep the ids in sync with the catalog.
@@ -31,6 +31,10 @@ const COURSE_RULES = {
     note: "MoeTerm is a pass/fail graduation requirement. It is not counted in your 25 credits and does not affect your GPA. You earn 0.25 MoeTerm credit for each academic year at Moeller. The Class of 2027 needs 0.5, the Class of 2028 needs 0.75, and the Class of 2029 and later need 1. Transfer students do not make up missed MoeTerm credits.",
     page: 6
   },
+
+  // Rows (graduation requirements) that students cannot add in a grade: no Add button, and the picker will not offer them.
+  // Per the counseling office: Social Studies and Financial Literacy are not 9th grade options.
+  notOfferedByGrade: { 9: ["Social Studies", "Financial Literacy"] },
 
   perYearMin: { 9: 7, 10: 7, 11: 6, 12: 6 },
   perYearMinNote: "Minimum credits each year from the counselors' worksheet (7, 7, 6, 6).",
@@ -296,14 +300,21 @@ const COURSE_RULES = {
   programs: [
     { id: "global-scholars", title: "Chaminade Global Scholars", page: 55,
       summary: "Students who keep an unweighted GPA of 3.7 or higher during the first quarter of their honors-level freshman courses may apply after the first quarter of freshman year. Scholars take honors, AP, and CCP classes (up to 40+ college credits possible), complete a Capstone project in junior year, are encouraged to take four years of a world language and join a Moeller travel program, and take part in service, networking, and leadership activities. Participants are recognized at the academic awards ceremony and at graduation. Completing the Capstone with a weighted GPA of 4.5 or higher earns Summa Cum Laude with High Honors (p.10)." },
-    { id: "honors-diplomas", title: "Ohio High School Honors Diplomas", page: 8,
-      summary: "Ohio recognizes students who go beyond the state's graduation requirements with an honors diploma. Moeller students can pursue one of four: Academic Honors, STEM Honors, Arts Honors, or Social Science and Civic Engagement Honors. Students are responsible for knowing the requirements and choosing courses that meet them.",
-      link: "https://education.ohio.gov/Topics/Ohio-s-Graduation-Requirements/Honors-Diplomas/Academic-Honors-Diploma" },
     { id: "ohio-seals", title: "Ohio graduation: competency and diploma seals", page: 7,
       summary: "Besides Moeller's 25 credits, Ohio requires students to show competency by passing the Math and English sections of the IOWA exam (students who do not pass get extra support and retake it), and to earn two diploma seals, at least one of them an Ohio seal: OhioMeansJobs Readiness, Industry-Recognized Credential, College-Ready (remediation-free ACT or SAT scores), Military Enlistment, Citizenship (Moeller students earn it by passing the American History and American Government sections of the IOWA exam), Science (passing the Biology section of the IOWA exam), Seal of Biliteracy, Technology, or the local Community Service seal (Moeller's service hours)." },
     { id: "ncaa", title: "NCAA eligibility for student athletes", page: 8,
       summary: "Students who hope to play Division I or II college sports must meet NCAA rules. Register with the NCAA Eligibility Center (eligibilitycenter.org) at the end of junior year or in the fall of senior year, then ask the counseling office to send transcripts after junior and senior year. Eligibility uses 16 approved core courses with a minimum core GPA of 2.3 for Division I or 2.2 for Division II. Athletes should meet with their counselor early to plan course selection.",
-      link: "https://www.eligibilitycenter.org" },
+      link: "https://www.eligibilitycenter.org",
+      // Extra items shown under the summary. The title is the link.
+      items: [
+        { title: "NCAA Eligibility Center account", link: "https://www.ncaa.org/eligibility-center/register/",
+          text: "Set up an NCAA Eligibility Center account by junior year at the latest. Official visits require an account and an uploaded transcript for the student-athlete." },
+        { title: "Moeller's List of NCAA-Approved Courses", link: "https://web3.ncaa.org/hsportal/exec/hsAction?hsActionSubmit=getHsCoreCoursesData&hsCode=361033" }
+      ],
+      // NCAA Core GPA spreadsheet: HIDDEN until a file path is put in "file" (for example "assets/files/ncaa-core-gpa.xlsx").
+      // The disclaimer shows with it.
+      download: { title: "NCAA Core GPA spreadsheet", file: "",
+        disclaimer: "This spreadsheet is for informational purposes only. Please contact your son's school counselor and/or NCAA liaison Tom Hertlein to verify official NCAA core GPA." } },
     { id: "service-hours", title: "Service hours", page: 8,
       summary: "All students complete at least 65 community service hours before graduation: 10 hours freshman year, 10 sophomore year, 10 junior year (blue or gold hours), and 35 gold hours senior year. Blue hours are service to Moeller or the Church; gold hours are service outside Moeller or the Church.",
       byYear: { 9: 10, 10: 10, 11: 10, 12: 35 }, total: 65 },

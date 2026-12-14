@@ -296,15 +296,15 @@ const MODALS = {
 };
 
 const COUNSELORS = [
-  {role:"College Counseling Program Director", name:"Angela Davies", email:"adavies@moeller.org", crest:"assets/img/crest-college-director.png"},
-  {role:"Counseling Administrative Assistant, Testing Coordinator", name:"Ann Niehaus", email:"aniehaus@moeller.org", crest:"assets/img/crest-admin-assistant.png"},
-  {role:"Director of Happiness", name:"Sidon", crest:"assets/img/crest-sidon.png", moreInfo:"sidon.html"},
   {role:"Eveslage House", name:"Jessica Fager", email:"jfager@moeller.org", crest:"assets/img/crest-eveslage.png"},
   {role:"Pillar House", name:"Allison Oakley", email:"aoakley@moeller.org", crest:"assets/img/crest-pillar.png"},
   {role:"Quiroga House", name:"Catherine Allen", email:"callen@moeller.org", crest:"assets/img/crest-quiroga.png"},
   {role:"Trinity House", name:"Thomas Hertlein", email:"thertlein@moeller.org", crest:"assets/img/crest-trinity.png"},
   {role:"Zaragoza House", name:"Colleen Murray", email:"cmurray@moeller.org", crest:"assets/img/crest-zaragoza.png"},
-  {role:"Zehler House", name:"Kristen Merica", email:"kmerica@moeller.org", crest:"assets/img/crest-zehler.png"}
+  {role:"Zehler House", name:"Kristen Merica", email:"kmerica@moeller.org", crest:"assets/img/crest-zehler.png"},
+  {role:"College Counseling Program Director", name:"Angela Davies", email:"adavies@moeller.org", crest:"assets/img/crest-college-director.png"},
+  {role:"Counseling Administrative Assistant, Testing Coordinator", name:"Ann Niehaus", email:"aniehaus@moeller.org", crest:"assets/img/crest-admin-assistant.png"},
+  {role:"Director of Happiness", name:"Sidon", crest:"assets/img/crest-sidon.png", moreInfo:"sidon.html"}
 ];
 
 // College rep visits are NOT listed here. They load from assets/data/rep-visits.js,

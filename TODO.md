@@ -31,3 +31,20 @@
   - Guide 6 counselor link — update to a dedicated contact page if one is built.
   - Approve the book list in assets/data/parent-education.js → "books".
   - Add parent nights in assets/data/parent-education.js → "sessions" (the section stays hidden while the list is empty).
+
+## December 2026 batch: still open
+- Exploring Careers placeholder (Class of 2029 > Career Exploration > Exploring Careers, assets/data/topics.js).
+- Study Skills placeholders (Juniors and Seniors "Study skills" Exploration cards: assets/data/junior.js, assets/data/senior.js).
+- College Counseling > Announcements from School Counseling (assets/data/hubs.js): placeholder week and items.
+- Scholarship & Award Reporting: the Microsoft Form link (`formUrl: "#"` in assets/data/senior.js).
+- Scholarship search engines: add them to Financial Aid > Scholarships (assets/data/topics.js). Send the links.
+- Kristen Nay tutor entry (assets/data/academic-support.js → `tutors.cards`): send the subject(s) and when and where she tutors.
+- NCAA Core GPA spreadsheet: send the file, then put its path in `download.file` on the `ncaa` entry in assets/data/course-rules.js (hidden while `file` is empty). Do not commit the source xlsx other than the one meant for download.
+- CCP section (assets/data/topics.js → ccp-ap → ccp): names with no URL show as plain text. Send the URLs if you want links.
+- Common App FAQs rename.
+- Trades section.
+- Military enlisting info.
+- May 1 decisions flow chart.
+- Activities-section AI prompt link.
+- College Exploration > Researching Colleges, item 3: "Check the visit schedule" has no link, because the site has no rep-visit schedule page (visits are posted in SCOIR and on the school TVs). Send a URL if there is one.
+- Test Optional: the "Test Optional List" section is gone and Testing Resources already holds the FairTest link and the "Test Optional: To Submit or Not to Submit" tool. Confirm that nothing else was meant to move.
