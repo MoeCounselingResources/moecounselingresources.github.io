@@ -419,7 +419,7 @@ YEARS["ccp-ap"] = {
   hub: "college",
   label: "CCP / AP",
   blurb: "Earning college credit while you're still at Moeller.",
-  order: ["ccp","ap","choosing"],
+  order: ["ccp","ap"],
   sections: {
 ccp: {
       title: "College Credit Plus (CCP)",
@@ -493,8 +493,7 @@ ccp: {
           {parts: ["AP exam fees are charged by Moeller to student accounts through ", {text: "total registration", url: "https://user.totalregistration.net/AP/361033"}, "; anticipated rate is $105 per AP exam."]}
         ]}
       ]
-    },
-    choosing: placeholderSection("Choosing between CCP and AP", "Which option fits your goals and schedule.")
+    }
   }
 };
 
