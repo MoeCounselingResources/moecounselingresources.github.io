@@ -1539,7 +1539,7 @@ function renderAnnouncements(){
     if(a.visits){
       a.visits.forEach(v => {
         const [name, time] = v.split('|');
-        g.chips.push({title:name, body:time || '', tag:'College Rep'});
+        g.chips.push({title:name, body:time || '', tag:/^Visit with /i.test(name) ? 'College Rep' : ''});   // the calendar also holds school events, which get no College Rep tag
       });
     } else {
       g.chips.push({title:a.title, body:a.body, tag:''});
