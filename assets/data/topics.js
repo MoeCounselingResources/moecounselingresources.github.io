@@ -1034,6 +1034,7 @@ YEARS["financial-aid"] = {
   const R = (typeof COURSE_RULES !== 'undefined' && COURSE_RULES.programs) ? COURSE_RULES.programs.find(p => p.id === 'ncaa') : null;
   if(!R) return;
   const items = (R.items || []).map(it => ({title: it.title, desc: it.text || '', url: it.link, go: 'Open'}));
+  items.push({title: 'NCAA Core GPA Calculator', desc: 'Pick your courses and enter your grades. It fills in the points and adds up your core GPA for you.', url: 'ncaa-gpa.html', go: 'Open the calculator'});
   if(R.download && R.download.file) items.push({title: R.download.title, desc: R.download.disclaimer || '', url: R.download.file, go: 'Download'});
   YEARS["ncaa"] = {
     hub: "college",
