@@ -39,7 +39,6 @@
 - Scholarship & Award Reporting: the Microsoft Form link (`formUrl: "#"` in assets/data/senior.js).
 - Scholarship search engines: add them to Financial Aid > Scholarships (assets/data/topics.js). Send the links.
 - Kristen Nay tutor entry (assets/data/academic-support.js → `tutors.cards`): send the subject(s) and when and where she tutors.
-- NCAA Core GPA spreadsheet: send the file, then put its path in `download.file` on the `ncaa` entry in assets/data/course-rules.js (hidden while `file` is empty). Do not commit the source xlsx other than the one meant for download.
 - CCP section (assets/data/topics.js → ccp-ap → ccp): names with no URL show as plain text. Send the URLs if you want links.
 - Common App FAQs rename.
 - Trades section.
@@ -52,3 +51,5 @@
 - app-tracker.html: a link to a SharePoint spreadsheet has a staff member's account name inside its address. Consider replacing it with a link that does not.
 - CCP page: "2026 Virtual CCP Information Night Video" has no link yet. Send the URL.
 - NCAA page (ncaa.html): it reads its text and links from the "ncaa" entry in assets/data/course-rules.js. The Curriculum Guide summary there says to register "at the end of junior year or in the fall of senior year", but the account item says "by junior year at the latest". Decide which timing is right and make them agree.
+
+- NCAA Core GPA worksheet (assets/files/NCAA-Core-GPA-Worksheet.xlsx): a few formulas in the English block look broken (cell G24 multiplies by E25, and G25 shows #REF!). Fix them in the original and send the updated file, or ask to have them fixed here.

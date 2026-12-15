@@ -313,7 +313,7 @@ const COURSE_RULES = {
       ],
       // NCAA Core GPA spreadsheet: HIDDEN until a file path is put in "file" (for example "assets/files/ncaa-core-gpa.xlsx").
       // The disclaimer shows with it.
-      download: { title: "NCAA Core GPA spreadsheet", file: "",
+      download: { title: "NCAA Core GPA spreadsheet", file: "assets/files/NCAA-Core-GPA-Worksheet.xlsx",
         disclaimer: "This spreadsheet is for informational purposes only. Please contact your son's school counselor and/or NCAA liaison Tom Hertlein to verify official NCAA core GPA." } },
     { id: "service-hours", title: "Service hours", page: 8,
       summary: "All students complete at least 65 community service hours before graduation: 10 hours freshman year, 10 sophomore year, 10 junior year (blue or gold hours), and 35 gold hours senior year. Blue hours are service to Moeller or the Church; gold hours are service outside Moeller or the Church.",
