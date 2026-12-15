@@ -317,3 +317,28 @@ body[data-page="course-planner"] .tool-wrap{max-width:var(--page-max);}
 .cp-sheet-dl p{margin:0; font-size:0.9rem; color:rgba(255,255,255,0.9);}
 .cp-sheet-dl a.tool-btn{display:inline-block;}
 @media (max-width:640px){ .cp-sheet-dl{grid-template-columns:1fr;} }
+
+/* Burns Innovation Hub course maps (charts) */
+.cp-hm-legend{display:flex; flex-wrap:wrap; gap:6px 22px; margin:6px 0 10px; font-size:0.9rem; font-weight:600; color:var(--navy);}
+.cp-hm-legend span{display:inline-flex; align-items:center; gap:8px;}
+.cp-hm{overflow-x:auto; padding:4px 2px 8px;}
+.cp-hm-in{position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(190px, 1fr); gap:64px; min-width:max-content; padding:4px 6px 10px; color:var(--navy);}
+.cp-hm-svg{position:absolute; left:0; top:0; pointer-events:none; overflow:visible;}
+.cp-hm-col{position:relative; z-index:1; display:flex; flex-direction:column; gap:14px;}
+.cp-hm-gh{font-size:0.8rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--slate);}
+.cp-hm-n{display:flex; flex-direction:column; gap:6px; text-align:left; font:700 0.95rem/1.25 var(--sans); color:var(--navy); background:var(--paper); border:2px solid var(--navy); border-radius:12px; padding:10px 12px; min-height:44px; cursor:pointer;}
+.cp-hm-n.is-grp{border-left:8px solid var(--gold);}
+.cp-hm-n:hover{background:var(--paper-soft);}
+.cp-hm-n:focus-visible{outline:3px solid var(--sky); outline-offset:2px;}
+.cp-hm-gr{display:flex; gap:4px;}
+.cp-hm-gr i{font-style:normal; font-size:0.72rem; font-weight:800; min-width:22px; height:22px; border-radius:50%; background:var(--sky); color:var(--navy); display:inline-flex; align-items:center; justify-content:center;}
+.cp-hm-e{opacity:.8; transition:opacity .15s;}
+.cp-hm-e.is-dashed{opacity:.45;}
+.cp-hm.has-on .cp-hm-e, .cp-hm.has-on .cp-hm-e.is-dashed{opacity:.12;}
+.cp-hm.has-on .cp-hm-e.is-on, .cp-hm.has-on .cp-hm-e.is-dashed.is-on{opacity:1; color:var(--navy); stroke-width:3.5;}
+.cp-hm.has-on .cp-hm-n{opacity:.4;}
+.cp-hm.has-on .cp-hm-n.is-on, .cp-hm.has-on .cp-hm-n.is-link{opacity:1;}
+.cp-hm-n.is-on{background:var(--gold);}
+.cp-hm-n.is-link{box-shadow:0 0 0 3px var(--sky);}
+.cp-hm-cap{margin:6px 0 18px; padding:10px 14px; background:var(--paper-soft); border-left:5px solid var(--sky); border-radius:0 10px 10px 0; font-size:1rem; line-height:1.45; min-height:1.5em;}
+@media (prefers-reduced-motion: reduce){.cp-hm-e{transition:none;}}
