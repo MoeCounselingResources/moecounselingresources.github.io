@@ -32,7 +32,7 @@ body[data-htl-page="module"]{--tool-accent:#2ECC71;}
   border-bottom:4px solid var(--tool-accent);
 }
 :is(body[data-page="self-discovery"], body[data-page="know-yourself"], body[data-htl-page="module"]) .hero h1{color:#fff; margin-bottom:10px;}
-:is(body[data-page="self-discovery"], body[data-page="know-yourself"], body[data-htl-page="module"]) .hero p{color:var(--tp-sky); font-weight:600; max-width:66ch;}
+:is(body[data-page="self-discovery"], body[data-page="know-yourself"], body[data-htl-page="module"]) .hero p{color:var(--tp-sky); font-weight:600; max-width:var(--read-max);}
 :is(body[data-page="self-discovery"], body[data-page="know-yourself"], body[data-htl-page="module"]) .hero .back-link{color:#fff; display:inline-block; padding:10px 0; min-height:44px; box-sizing:border-box; text-decoration-color:var(--tp-sky);}
 :is(body[data-page="self-discovery"], body[data-page="know-yourself"], body[data-htl-page="module"]) .hero .back-link:hover{color:var(--tp-sky);}
 :is(body[data-page="self-discovery"], body[data-page="know-yourself"], body[data-htl-page="module"]) .hero a:focus-visible{outline:3px solid #fff; outline-offset:3px; box-shadow:0 0 0 6px var(--tp-navy);}

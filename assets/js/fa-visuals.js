@@ -217,7 +217,7 @@ FAV_RENDER.grants = (v)=>`<div class="fav-grants">${v.items.map(g=>`
   <article class="fav-grant">
     <div class="fav-grant-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${FAV_ICONS[g.icon] || FAV_ICONS.federal}</svg></div>
     <div class="fav-grant-body">
-      <h4>${favEsc(g.title)}</h4>
+      <h3>${favEsc(g.title)}</h3>
       ${g.amount ? `<p class="fav-grant-amount">${favEsc(g.amount)}</p>` : ''}
       <ul>${g.bullets.map(b=> typeof b === 'string'
         ? `<li>${favEsc(b)}</li>`

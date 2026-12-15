@@ -113,7 +113,7 @@ function renderStacked(pageObj, storeKey, targetId){
           <span class="chevron" aria-hidden="true">⌄</span>
         </div>
         <div class="section-body">
-          ${s.desc ? `<p class="section-desc">${escapeHtml(s.desc)}</p>` : ''}
+          ${s.desc ? descHtml(s.desc) : ''}
           ${body}
           ${s.guide ? renderGuideWidget(s.guide) : ''}
         </div>
@@ -175,7 +175,7 @@ function renderHub(hubKey){
         <a class="dash-box"${linkAttrs(b.href)}>
           ${typeof cardBandHtml === 'function' ? cardBandHtml({title:b.title, desc:b.desc, url:b.href}, i, 0, h.title) : ''}
           <span class="dash-main">
-            <h3>${escapeHtml(b.title)}</h3>
+            <h2>${escapeHtml(b.title)}</h2>
             <p>${escapeHtml(b.desc)}</p>
             ${b.leads ? `<span class="leads">${escapeHtml(b.leads)}</span>` : ''}
             <span class="dash-go" aria-hidden="true">Open</span>

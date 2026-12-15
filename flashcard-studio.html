@@ -6,13 +6,16 @@
 <title>Flashcard Studio · Moeller Counseling</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗂️</text></svg>">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/tour.css">
 <link rel="stylesheet" href="assets/css/tools.css">
 <link rel="stylesheet" href="assets/css/flashcard-studio.css">
 </head>
 <body data-kind="tool" data-hub="school" data-page="flashcard-studio">
+<a class="skip-link" href="#main">Skip to main content</a>
 <!-- Flashcard Studio. Wording and settings: assets/data/flashcard-studio.js · Logic: assets/js/flashcard-studio.js · Styles: assets/css/flashcard-studio.css -->
 
 <header id="site-header"></header>
+<main id="main" tabindex="-1">
 
 <section class="hero" id="fc-hero">
   <a class="back-link" id="fc-back" href="how-to-learn.html">← Back to How to Learn</a><br>
@@ -21,12 +24,14 @@
   <p id="fc-intro"></p>
 </section>
 
-<main class="tool-wrap" id="main">
+<div class="tool-wrap">
   <div class="fc" id="fc-root"></div>
+</div>
 </main>
 
 <footer id="fc-foot">
   <div class="footer-inner" id="fc-footer"></div>
+  <div class="footer-inner footer-policy"><nav class="footer-links" aria-label="Site policies"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms of use</a></nav></div>
 </footer>
 
 <div class="modal-overlay" id="modal-overlay" hidden>
@@ -47,6 +52,8 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/data/flashcard-studio.js"></script>
 <script src="assets/js/flashcard-studio.js"></script>
+<script src="assets/data/tour.js"></script>
+<script src="assets/js/tour.js"></script>
 <script data-goatcounter="https://moellercounselor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

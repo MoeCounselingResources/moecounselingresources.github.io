@@ -394,7 +394,7 @@ function renderSectionBody(s, year, key){
       ${s.table.caption ? `<div class="data-table-caption">${escapeHtml(s.table.caption)}</div>` : ''}
       <div class="data-table-scroll">
         <table class="data-table${s.table.wrap ? ' wrap' : ''}">
-          <thead><tr>${s.table.headers.map(h=>`<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+          <thead><tr>${s.table.headers.map(h=>`<th>${h === "" ? '<span class="sr-only">Category</span>' : escapeHtml(h)}</th>`).join('')}</tr></thead>
           <tbody>${s.table.rows.map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
       </div>

@@ -48,3 +48,7 @@
 - Activities-section AI prompt link.
 - College Exploration > Researching Colleges, item 3: "Check the visit schedule" has no link, because the site has no rep-visit schedule page (visits are posted in SCOIR and on the school TVs). Send a URL if there is one.
 - Test Optional: the "Test Optional List" section is gone and Testing Resources already holds the FairTest link and the "Test Optional: To Submit or Not to Submit" tool. Confirm that nothing else was meant to move.
+- Site policies (privacy.html, accessibility.html, terms.html): have the school's administration or counsel read them before relying on them. They describe only what the site does today. Confirm: (1) GoatCounter does not use cookies or collect personal data (read its current privacy statement); (2) whether the school wants a named contact or email on the Privacy and Accessibility pages instead of "your school counselor"; (3) the Flashcard Studio AI wording, once that feature is switched on.
+- app-tracker.html: a link to a SharePoint spreadsheet has a staff member's account name inside its address. Consider replacing it with a link that does not.
+- CCP page: "2026 Virtual CCP Information Night Video" has no link yet. Send the URL.
+

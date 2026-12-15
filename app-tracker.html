@@ -6,12 +6,15 @@
 <title>College Application Tracker · Moeller Counseling</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/tour.css">
 <link rel="stylesheet" href="assets/css/tools.css">
 </head>
 <body data-kind="tool" data-hub="college" data-page="app-tracker">
+<a class="skip-link" href="#main">Skip to main content</a>
 <!-- App Tracker. Logic: assets/js/app-tracker.js. Saves in each student's browser only. -->
 
 <header id="site-header"></header>
+<main id="main" tabindex="-1">
 
 <section class="hero">
   <a class="back-link" href="college-counseling.html">← Back to College Counseling</a><br>
@@ -20,7 +23,7 @@
   <p>Keep every college, deadline, essay, and activity in one place. Your tracker saves automatically on this device.</p>
 </section>
 
-<main class="tool-wrap">
+<div class="tool-wrap">
   <div class="at-privacy">
     <div>
       <p><strong>Your tracker saves automatically on this device, in this browser.</strong></p>
@@ -51,12 +54,14 @@
     </div>
     <a class="tool-btn gold" href="https://archbishopmoellerh995-my.sharepoint.com/:x:/g/personal/adavies_moeller_org/EXFUMXerWwhDvgxCH6say6sBHDrTHwn4Cr-SNdo0qpepBg?e=Kv21Tf" target="_blank" rel="noopener">Open the spreadsheet</a>
   </section>
+</div>
 </main>
 
 <footer>
   <div class="footer-inner">
     Built for our students, edited every year. Have a broken link or a resource we should add? Tell your counselor.
   </div>
+  <div class="footer-inner footer-policy"><nav class="footer-links" aria-label="Site policies"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms of use</a></nav></div>
 </footer>
 
 <script src="assets/js/shared-content.js"></script>
@@ -73,6 +78,8 @@
 <script src="assets/js/college-ranges.js"></script>
 <script src="assets/js/tracker-store.js"></script>
 <script src="assets/js/app-tracker.js"></script>
+<script src="assets/data/tour.js"></script>
+<script src="assets/js/tour.js"></script>
 <script data-goatcounter="https://moellercounselor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
