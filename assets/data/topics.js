@@ -447,6 +447,7 @@ ccp: {
         ]
       },
       items: [
+        {title: "College Credit Plus at Moeller", desc: "College Credit Plus (CCP) is Ohio\u2019s system for dual enrollment, offering high school students the opportunity to take college level courses for college credit while they are still in high school. CCP courses offered at Moeller are listed on pgs. 13-14. The purpose of the program is to provide a wide variety of course options to college-ready students. State funding is available for private school students to cover the cost of the course(s). Moeller currently has a partnership with the University of Cincinnati. To earn college credit, students must register for the CCP program through the Ohio Department of Education and be accepted as a student by the University of Cincinnati. Students interested in enrolling in CCP courses should speak with their school counselor to obtain important information on deadlines, as well as application materials."},
         {title: "Important Dates:", bullets: [
           "January – attend CCP Information Night virtual presentation",
           "March 15th – Apply to University of Cincinnati",
@@ -481,7 +482,18 @@ ccp: {
         ]}
       ]
     },
-    ap: placeholderSection("Advanced Placement (AP)", "AP courses at Moeller and how AP credit transfers."),
+    ap: {
+      title: "Advanced Placement (AP)",
+      desc: "Moeller offers numerous AP courses for the academically advanced student; these courses are listed on pgs. 13-14. All AP courses offered at Moeller have been approved by the College Board. Because AP courses are college-level courses, students should carefully plan how many AP courses they take. Students are strongly encouraged to take the AP exam administered in May as many colleges reward credit based on these testing results.",
+      stacked: true,
+      accentCards: true,
+      items: [
+        {title: "AP credit and exam fees", bullets: [
+          {parts: ["Information about how specific colleges award potential credit for specific AP courses can be found at ", {text: "https://apstudents.collegeboard.org/getting-credit-placement/search-policies", url: "https://apstudents.collegeboard.org/getting-credit-placement/search-policies"}, "."]},
+          {parts: ["AP exam fees are charged by Moeller to student accounts through ", {text: "total registration", url: "https://user.totalregistration.net/AP/361033"}, "; anticipated rate is $105 per AP exam."]}
+        ]}
+      ]
+    },
     choosing: placeholderSection("Choosing between CCP and AP", "Which option fits your goals and schedule.")
   }
 };
