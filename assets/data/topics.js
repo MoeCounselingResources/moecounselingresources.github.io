@@ -1026,3 +1026,28 @@ YEARS["financial-aid"] = {
     }
   }
 };
+
+/* ---------------- NCAA (its own page under both School Counseling and College Counseling) ----------------
+   The wording, links and the GPA spreadsheet come from the "ncaa" entry in assets/data/course-rules.js, so the Course Planner
+   and this page always match. To show the Core GPA spreadsheet, put its file path in download.file there. */
+(function(){
+  const R = (typeof COURSE_RULES !== 'undefined' && COURSE_RULES.programs) ? COURSE_RULES.programs.find(p => p.id === 'ncaa') : null;
+  if(!R) return;
+  const items = (R.items || []).map(it => ({title: it.title, desc: it.text || '', url: it.link, go: 'Open'}));
+  if(R.download && R.download.file) items.push({title: R.download.title, desc: R.download.disclaimer || '', url: R.download.file, go: 'Download'});
+  YEARS["ncaa"] = {
+    hub: "college",
+    label: "NCAA Athletes",
+    blurb: "What student athletes need to do to be eligible to play college sports.",
+    order: ["ncaa"],
+    sections: {
+      ncaa: {
+        title: R.title,
+        desc: R.summary,
+        stacked: true,
+        accentCards: true,
+        items: items
+      }
+    }
+  };
+})();

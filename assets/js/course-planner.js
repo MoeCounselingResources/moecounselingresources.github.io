@@ -21,6 +21,7 @@
   const lvClass = lv => 'cp-lv-' + (Object.prototype.hasOwnProperty.call(LEVEL_CLASS, lv) ? LEVEL_CLASS[lv] : 'none');
   const gradeName = g => fmt(T.grid.gradeHead, {n:g});
   const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const HUB = [];   // Burns Innovation Hub charts: per chart {nodes, edges} (used to draw the arrows and fill the caption)
   const strList = a => Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
   const numList = a => Array.isArray(a) ? a.filter(x => typeof x === 'number') : [];
   /* prereqAny / coreqAny: an array of groups (one id from each group satisfies); a flat list of ids is read as one group */
@@ -196,28 +197,86 @@
   blockedEl = document.getElementById('cp-blocked');
 
   /* ---------- static panels ---------- */
+  /* Burns Innovation Hub course maps, drawn as charts: one box per course in the column of its first grade, with arrows
+     between them (solid = needs first, dashed = recommended next). Tap a course to light up its links and see the details. */
   function hubHtml(){
     const charts = Array.isArray(R.hubCharts) ? R.hubCharts.filter(isObj) : [];
     if(!charts.length) return '';
     const P = T.pathways;
-    return (typeof R.hubIntro === 'string' && R.hubIntro ? '<p>' + esc(R.hubIntro) + '</p>' : '') + charts.map(ch => {
-      const nodes = (Array.isArray(ch.nodes) ? ch.nodes.filter(isObj) : []).map(n => ({key:typeof n.course === 'string' ? n.course : (typeof n.title === 'string' ? n.title : ''), name:typeof n.course === 'string' ? titleOf(n.course) : (typeof n.title === 'string' ? n.title : ''), grades:numList(n.grades), prereq:n.prereq, recommended:n.recommended, coreq:n.coreq, group:typeof n.group === 'string' ? n.group : ''})).filter(n => n.name);
-      const edges = Array.isArray(ch.edges) ? ch.edges.filter(e => Array.isArray(e) && e.length >= 2) : [];
-      const list = a => strList(a).map(titleOf).join(', ');
-      return '<div class="cp-hubchart"><h3>' + esc(ch.title || ch.id || '') + (typeof ch.page === 'number' ? ' <span class="cp-page">' + esc(fmt(P.page, {n:ch.page})) + '</span>' : '') + '</h3><ul class="cp-hublist">' +
-        nodes.map(n => {
-          const leads = edges.filter(e => e[0] === n.key).map(e => titleOf(e[1]) + (e[2] === 'dashed' ? ' ' + P.hubLeadsOptional : ''));
-          const bits = [];
-          if(n.grades.length) bits.push(fmt(P.hubGrades, {grades:n.grades.join(', ')}));
-          if(n.group) bits.push(fmt(P.hubGroup, {group:n.group}));
-          bits.push(fmt(P.hubPrereq, {list:list(n.prereq) || P.hubNone}));
-          if(strList(n.recommended).length) bits.push(fmt(P.hubRecommended, {list:list(n.recommended)}));
-          if(strList(n.coreq).length) bits.push(fmt(P.hubCoreq, {list:list(n.coreq)}));
-          bits.push(fmt(P.hubLeads, {list:leads.join(', ') || P.hubNone}));
-          return '<li><strong>' + esc(n.name) + '</strong><ul>' + bits.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul></li>';
-        }).join('') + '</ul></div>';
+    HUB.length = 0;
+    const legend = '<p class="cp-hm-legend"><span><svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="currentColor" stroke-width="2.5"/></svg> ' + esc(P.hubSolid) + '</span> <span><svg width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/></svg> ' + esc(P.hubDashed) + '</span></p>';
+    return legend + charts.map((ch, ci) => {
+      const nodes = (Array.isArray(ch.nodes) ? ch.nodes.filter(isObj) : []).map(n => ({key:typeof n.course === 'string' ? n.course : (typeof n.title === 'string' ? n.title : ''), name:typeof n.course === 'string' ? (typeof n.title === 'string' && n.title ? n.title : titleOf(n.course)) : (typeof n.title === 'string' ? n.title : ''), grades:numList(n.grades), group:typeof n.group === 'string' ? n.group : '', prereq:n.prereq, recommended:n.recommended, coreq:n.coreq, note:typeof n.note === 'string' ? n.note : ''})).filter(n => n.key);
+      const edges = (Array.isArray(ch.edges) ? ch.edges.filter(e => Array.isArray(e) && e.length >= 2) : []).filter(e => nodes.some(n => n.key === e[0]) && nodes.some(n => n.key === e[1]));
+      HUB[ci] = {nodes, edges};
+      // columns = steps: a course sits one step after the courses that lead to it, so every arrow runs left to right
+      const depth = {}; nodes.forEach(n => { depth[n.key] = 0; });
+      for(let pass = 0; pass < nodes.length; pass++) edges.forEach(e => { if(depth[e[1]] < depth[e[0]] + 1 && depth[e[0]] < nodes.length) depth[e[1]] = depth[e[0]] + 1; });
+      const first = n => depth[n.key];
+      const cols = Array.from(new Set(nodes.map(first))).sort((x, y) => x - y);
+      const colHtml = g => '<div class="cp-hm-col" data-g="' + g + '"><div class="cp-hm-gh">' + esc(fmt(P.hubStep, {n:g + 1})) + '</div>' +
+        nodes.filter(n => first(n) === g).map(n => {
+          const leads = edges.filter(e => e[0] === n.key).map(e => titleOf(e[1]));
+          const label = n.name + (n.grades.length ? '. ' + fmt(P.hubGrades, {grades:n.grades.join(', ')}) : '') + (leads.length ? '. ' + fmt(P.hubLeads, {list:leads.join(', ')}) : '');
+          return '<button type="button" class="cp-hm-n' + (n.group ? ' is-grp' : '') + '" data-c="' + ci + '" data-k="' + escA(n.key) + '" aria-pressed="false" aria-label="' + escA(label) + '"><span class="cp-hm-name">' + esc(n.name) + '</span>' +
+            (n.grades.length ? '<span class="cp-hm-gr" aria-hidden="true">' + n.grades.map(x => '<i>' + x + '</i>').join('') + '</span>' : '') + '</button>';
+        }).join('') + '</div>';
+      return '<div class="cp-hubchart"><h3>' + esc(ch.title || ch.id || '') + '</h3><div class="cp-hm" data-c="' + ci + '"><div class="cp-hm-in"><svg class="cp-hm-svg" aria-hidden="true"></svg>' + cols.map(colHtml).join('') + '</div></div><p class="cp-hm-cap" id="cp-hm-cap-' + ci + '" role="status" aria-live="polite">' + esc(P.hubTap) + '</p></div>';
     }).join('');
   }
+  function hubDraw(wrap){
+    const ci = +wrap.dataset.c, d = HUB[ci]; if(!d) return;
+    const inner = wrap.querySelector('.cp-hm-in'), svg = wrap.querySelector('.cp-hm-svg');
+    if(!inner || !svg || !inner.offsetWidth) return;
+    const ir = inner.getBoundingClientRect();
+    svg.setAttribute('width', inner.scrollWidth); svg.setAttribute('height', inner.scrollHeight);
+    const mid = 'cp-hm-ar-' + ci;
+    let out = '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+    const box = k => { const el = Array.from(inner.querySelectorAll('.cp-hm-n')).find(x => x.dataset.k === k); if(!el) return null; const r = el.getBoundingClientRect(); return {l:r.left - ir.left, r:r.right - ir.left, t:r.top - ir.top, b:r.bottom - ir.top, m:(r.top + r.bottom) / 2 - ir.top, col:+el.closest('.cp-hm-col').dataset.g}; };
+    d.edges.forEach(e => {
+      const A = box(e[0]), B = box(e[1]); if(!A || !B) return;
+      let path;
+      if(B.l > A.r){ const dx = (B.l - A.r) / 2; path = 'M' + A.r + ' ' + A.m + ' C' + (A.r + dx) + ' ' + A.m + ' ' + (B.l - dx) + ' ' + B.m + ' ' + (B.l - 3) + ' ' + B.m; }
+      else if(A.l > B.r){ const dx = (A.l - B.r) / 2; path = 'M' + A.l + ' ' + A.m + ' C' + (A.l - dx) + ' ' + A.m + ' ' + (B.r + dx) + ' ' + B.m + ' ' + (B.r + 3) + ' ' + B.m; }
+      else { const x = Math.max(A.r, B.r), o = 26; path = 'M' + A.r + ' ' + A.m + ' C' + (x + o) + ' ' + A.m + ' ' + (x + o) + ' ' + B.m + ' ' + (B.r + 3) + ' ' + B.m; }
+      out += '<path class="cp-hm-e' + (e[2] === 'dashed' ? ' is-dashed' : '') + '" data-a="' + escA(e[0]) + '" data-b="' + escA(e[1]) + '" d="' + path + '" fill="none" stroke="currentColor" stroke-width="2.5"' + (e[2] === 'dashed' ? ' stroke-dasharray="6 5"' : '') + ' marker-end="url(#' + mid + ')"/>';
+    });
+    svg.innerHTML = out;
+    hubMark(wrap);
+  }
+  function hubMark(wrap){
+    const ci = +wrap.dataset.c, on = wrap.dataset.on || '', d = HUB[ci];
+    const linked = new Set(on ? [on] : []);
+    if(on && d) d.edges.forEach(e => { if(e[0] === on) linked.add(e[1]); if(e[1] === on) linked.add(e[0]); });
+    wrap.classList.toggle('has-on', !!on);
+    wrap.querySelectorAll('.cp-hm-n').forEach(n => { n.classList.toggle('is-on', n.dataset.k === on); n.classList.toggle('is-link', !!on && n.dataset.k !== on && linked.has(n.dataset.k)); n.setAttribute('aria-pressed', String(n.dataset.k === on)); });
+    wrap.querySelectorAll('.cp-hm-e').forEach(p => p.classList.toggle('is-on', !!on && (p.dataset.a === on || p.dataset.b === on)));
+  }
+  function hubCaption(wrap, key){
+    const P = T.pathways, d = HUB[+wrap.dataset.c], cap = document.getElementById('cp-hm-cap-' + wrap.dataset.c);
+    if(!d || !cap) return;
+    const n = d.nodes.find(x => x.key === key);
+    if(!key || !n){ cap.textContent = P.hubTap; return; }
+    const list = a => strList(a).map(titleOf).join(', ');
+    const leads = d.edges.filter(e => e[0] === key).map(e => titleOf(e[1]) + (e[2] === 'dashed' ? ' ' + P.hubLeadsOptional : ''));
+    const bits = [n.name];
+    if(n.grades.length) bits.push(fmt(P.hubGrades, {grades:n.grades.join(', ')}));
+    if(n.group) bits.push(fmt(P.hubGroup, {group:n.group}));
+    bits.push(fmt(P.hubPrereq, {list:list(n.prereq) || P.hubNone}));
+    if(strList(n.recommended).length) bits.push(fmt(P.hubRecommended, {list:list(n.recommended)}));
+    if(strList(n.coreq).length) bits.push(fmt(P.hubCoreq, {list:list(n.coreq)}));
+    bits.push(fmt(P.hubLeads, {list:leads.join(', ') || P.hubNone}));
+    if(n.note) bits.push(n.note);
+    cap.textContent = bits.join('. ').replace(/\.\./g, '.');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.cp-hm-n'); if(!b) return;
+    const wrap = b.closest('.cp-hm'); const was = wrap.dataset.on === b.dataset.k;
+    wrap.dataset.on = was ? '' : b.dataset.k;
+    hubMark(wrap); hubCaption(wrap, was ? '' : b.dataset.k);
+  });
+  document.addEventListener('toggle', e => { const d = e.target; if(d && d.tagName === 'DETAILS' && d.open) d.querySelectorAll('.cp-hm').forEach(hubDraw); }, true);
+  window.addEventListener('resize', () => document.querySelectorAll('details[open] .cp-hm').forEach(hubDraw));
   function programsHtml(){
     const progs = Array.isArray(R.programs) ? R.programs.filter(isObj) : [];
     const item = (title, page, body) => '<details class="cp-acc"><summary><span class="cp-acc-t">' + esc(title) + '</span>' + (typeof page === 'number' ? ' <span class="cp-page">' + esc(fmt(T.programs.page, {n:page})) + '</span>' : '') + '</summary><div class="cp-acc-b">' + body + '</div></details>';

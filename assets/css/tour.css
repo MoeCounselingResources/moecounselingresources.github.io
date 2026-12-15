@@ -3,16 +3,20 @@
 .tour-btn span{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--gold); color:var(--navy); font-weight:800;}
 .tour-btn:hover{background:var(--paper-soft);}
 .tour-btn:focus-visible, .tour-root button:focus-visible{outline:3px solid var(--sky); outline-offset:2px;}
-.tour-shield{position:fixed; inset:0; z-index:2000; background:transparent;}
+.tour-shield{position:fixed; inset:0; z-index:2000; background:rgba(12,35,64,0.35);}
 .tour-spot{position:fixed; z-index:2001; border-radius:10px; pointer-events:none; box-shadow:0 0 0 3px var(--gold), 0 0 0 9999px rgba(12,35,64,0.62); transition:all .25s ease;}
-.tour-card{position:fixed; z-index:2002; width:min(380px, calc(100vw - 24px)); box-sizing:border-box; background:var(--paper); color:var(--ink); border:2px solid var(--navy); border-radius:14px; padding:18px 20px 16px; box-shadow:0 12px 36px rgba(12,35,64,0.35);}
-.tour-card.is-center{left:50%; top:50%; transform:translate(-50%,-50%); width:min(460px, calc(100vw - 24px));}
-.tour-root:has(.tour-card.is-center) .tour-shield{background:rgba(12,35,64,0.62);}
-.tour-card.is-sheet{left:12px; right:12px; bottom:12px; top:auto; width:auto;}
+.tour-card{position:fixed; z-index:2002; left:50%; top:12px; transform:translateX(-50%); width:min(560px, calc(100vw - 24px)); box-sizing:border-box; background:var(--paper); color:var(--ink); border:3px solid var(--navy); border-top:8px solid var(--gold); border-radius:14px; padding:14px 18px 14px; box-shadow:0 12px 36px rgba(12,35,64,0.4);}
+.tour-card.is-bottom{top:auto; bottom:12px;}
 .tour-count{margin:0 0 4px; font-size:0.82rem; font-weight:700; color:var(--slate); text-transform:uppercase; letter-spacing:.04em;}
-.tour-title{margin:0 0 8px; font-size:1.2rem; line-height:1.25; color:var(--navy);}
-.tour-text{margin:0 0 14px; font-size:1rem; line-height:1.5;}
+.tour-title{margin:0 0 4px; font-size:1.3rem; line-height:1.25; color:var(--navy);}
+.tour-text{margin:0 0 12px; font-size:1.1rem; line-height:1.4;}
 .tour-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
 .tour-close{margin-left:auto; background:none; border:0; padding:6px 4px; font:600 0.9rem var(--sans); color:var(--slate); text-decoration:underline; cursor:pointer;}
 @media print{.tour-btn, .tour-root{display:none !important;}}
 @media (prefers-reduced-motion: reduce){.tour-spot{transition:none;}}
+
+/* the step buttons (this file styles them itself, since not every page loads the tool styles) */
+.tour-actions button:not(.tour-close){font:700 1rem var(--sans); padding:10px 20px; min-height:44px; border-radius:10px; border:2px solid var(--navy); cursor:pointer; background:var(--paper); color:var(--navy);}
+.tour-actions #tour-next{background:var(--gold);}
+.tour-actions button:disabled{opacity:.45; cursor:default;}
+.tour-close{min-height:44px;}
