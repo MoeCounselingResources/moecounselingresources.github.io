@@ -234,4 +234,5 @@ Every page has a "Take a tour" button under its title. Wording: `assets/data/tou
 
 ## Accessibility checks
 Target: WCAG 2.2 Level AA. After changes, run an automated check (axe-core) on every page and fix what it finds: contrast, labels, heading order, button size (at least 24 by 24 pixels), landmarks. Tabs and sections that open on click should be checked in their open state too.
+- NCAA Athletes (`ncaa.html`): its own page, listed as a box on both the School Counseling and College Counseling hubs (`assets/data/hubs.js`). The wording, links and the Core GPA spreadsheet all come from the `ncaa` entry in `assets/data/course-rules.js`, the same entry the Course Planner uses.
 

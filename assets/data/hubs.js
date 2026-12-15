@@ -24,6 +24,7 @@ const HUBS = {
       {title:"GPA Calculator", desc:"Figure your GPA, weighted and unweighted.", href:"gpa-calculator.html", grades:[9,10,11,12], accent:"sky", icon:"calc"},
       {title:"Honor Roll Calculator", desc:"Check whether your quarter grades earn First or Second Honors.", href:"honor-roll.html", grades:[9,10,11,12], accent:"gold", icon:"star"},
       {title:"Academic Support", desc:"Study groups, Chem Block, and tutoring in school.", href:"academic-support.html", grades:[9,10,11,12], accent:"navy", icon:"people"},
+      {title:"NCAA Athletes", desc:"What student athletes need to do to be eligible to play college sports.", href:"ncaa.html", grades:[9,10,11,12], accent:"sky", icon:"star"},
       {title:"Education for Parents", desc:"Short guides for families on building independence, handling struggle, and keeping grades in perspective.", href:"parent-education.html", grades:[9,10,11,12], accent:"sky", icon:"home"}
     ],
     classHeading: "Your class",
@@ -52,6 +53,7 @@ const HUBS = {
       {title:"College Exploration", desc:"Researching schools, campus visits, and building a balanced list.", href:"college-exploration.html"},
       {title:"Military Options", desc:"Service academies, senior military colleges, and ROTC.", href:"military.html"},
       {title:"CCP / AP", desc:"Earning college credit while you're still in high school.", href:"ccp-ap.html"},
+      {title:"NCAA Athletes", desc:"What student athletes need to do to be eligible to play college sports.", href:"ncaa.html"},
       {title:"ACT / SAT", desc:"Test dates, prep resources, and how to send your scores.", href:"act-sat.html"},
       {title:"Career Exploration", desc:"Tools for connecting your interests and strengths to future careers.", href:"career-exploration.html"},
       {title:"Essays", desc:"Common App prompts, a brainstorming tool, a writing guide, and supplemental essay guides for every grade.", href:"essays.html"},

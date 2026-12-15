@@ -17,23 +17,16 @@
   let steps = [], i = 0, ui = null, opener = null;
 
   function buildSteps(){
-    const h1 = document.querySelector('h1');
-    const title = h1 ? h1.textContent.trim() : document.title;
-    const blurbEl = document.querySelector('.hero p, .cp-hero-sub');
-    const blurb = blurbEl ? blurbEl.textContent.trim() : '';
     const out = [];
-    out.push({el:null, title:fmt(T.welcome, {title}), text:[blurb, T.intro[kindKey]].filter(Boolean).join(' ')});
+    out.push({el:null, title:T.welcome, text:T.intro[kindKey]});
     const add = list => (list || []).forEach(s => { const el = firstVisible(s.selector); if(el) out.push({el, title:s.title, text:s.text}); });
     add(T.steps.common);
     add(T.steps[kindKey]);
-    // headings of the page's sections, taken from the page itself
+    // headings of the page's sections, taken from the page itself (short list)
     const main = document.getElementById('main') || document.body;
     const names = Array.from(main.querySelectorAll('h2')).filter(visible).map(h => h.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const uniq = names.filter((n, k) => names.indexOf(n) === k).slice(0, 8);
-    if(uniq.length > 1) out.push({el:null, title:T.onThisPage, text:fmt(T.onThisPageText, {list:uniq.join('; ')})});
-    const pol = firstVisible(T.policySelector);
-    if(pol) out.push({el:pol, title:T.policyTitle, text:T.policyText});
-    out.push({el:null, title:T.endTitle, text:T.endText});
+    const uniq = names.filter((n, k) => names.indexOf(n) === k).slice(0, 5);
+    if(uniq.length > 1) out.push({el:null, title:T.onThisPage, text:fmt(T.onThisPageText, {list:uniq.join(' \u00b7 ')})});
     return out;
   }
 
@@ -91,7 +84,7 @@
     ui.title.textContent = s.title; ui.text.textContent = s.text;
     ui.back.disabled = i === 0;
     ui.next.textContent = i >= steps.length - 1 ? T.done : T.next;
-    if(s.el){ s.el.style.scrollMarginTop = '96px'; s.el.scrollIntoView({block:(s.el.getBoundingClientRect().height < window.innerHeight * 0.55) ? 'center' : 'start', behavior:reduce() ? 'auto' : 'smooth'}); }
+    if(s.el){ s.el.style.scrollMarginTop = '230px'; s.el.scrollIntoView({block:'start', behavior:reduce() ? 'auto' : 'smooth'}); }
     setTimeout(place, reduce() ? 0 : 320);
     place();
     ui.next.focus({preventScroll:true});
@@ -99,23 +92,17 @@
   function place(){
     if(!ui) return;
     const s = steps[i], card = ui.card, spot = ui.spot;
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    if(!s.el || !visible(s.el)){
-      spot.hidden = true; card.classList.remove('is-sheet'); card.classList.add('is-center');
-      card.style.left = card.style.top = ''; return;
-    }
+    card.classList.remove('is-bottom'); card.style.top = '';
+    if(!s.el || !visible(s.el)){ spot.hidden = true; return; }
     const r = s.el.getBoundingClientRect(), pad = 6;
     spot.hidden = false;
     spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px';
     spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
-    if(vw <= 640){ card.classList.remove('is-center'); card.classList.add('is-sheet'); card.style.left = card.style.top = ''; return; }
-    card.classList.remove('is-center', 'is-sheet');
-    const cw = card.offsetWidth, ch = card.offsetHeight, gap = 14;
-    let top = r.bottom + gap;
-    if(top + ch > vh - 12) top = r.top - ch - gap;
-    top = Math.min(Math.max(12, top), Math.max(12, vh - ch - 12));   // never off the screen (next to a tall part, the card sits over its lower edge)
-    let left = Math.min(Math.max(12, r.left), vw - cw - 12);
-    card.style.top = top + 'px'; card.style.left = left + 'px';
+    const c = card.getBoundingClientRect();
+    if(r.bottom + pad > c.top && r.top - pad < c.bottom){        // it would cover the highlighted part
+      if(r.top < window.innerHeight * 0.4) card.style.top = Math.round(r.bottom + pad + 14) + 'px';   // part is near the top: sit just under it
+      else card.classList.add('is-bottom');                       // otherwise sit at the bottom
+    }
   }
 
   function addButton(){
