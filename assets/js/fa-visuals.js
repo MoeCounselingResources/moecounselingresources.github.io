@@ -35,7 +35,7 @@ function favPanel(prompt){
   return `<div class="fav-panel" aria-live="polite"><p class="fav-panel-prompt">${favEsc(prompt || 'Tap a circle to learn more.')}</p></div>`;
 }
 function favShow(panel, title, text, extraHtml){
-  panel.innerHTML = `<h4 class="fav-panel-h">${favEsc(title)}</h4><p class="fav-panel-p">${favEsc(text)}</p>${extraHtml || ''}`;
+  panel.innerHTML = `<h3 class="fav-panel-h">${favEsc(title)}</h3><p class="fav-panel-p">${favEsc(text)}</p>${extraHtml || ''}`;
 }
 function favLink(l){
   if(!l) return '';
@@ -106,7 +106,7 @@ FAV_WIRE.hub = (el, v)=>{
 /* ---------- defs: two definitions side by side ---------- */
 FAV_RENDER.defs = (v)=>`<div class="fav-defs">${v.items.map(d=>`
   <div class="fav-def fav-tone-${favEsc(d.tone)}">
-    <h4>${favEsc(d.title)}</h4>
+    <h3>${favEsc(d.title)}</h3>
     <p>${favEsc(d.text)}</p>
   </div>`).join('')}</div>`;
 
@@ -217,7 +217,7 @@ FAV_RENDER.grants = (v)=>`<div class="fav-grants">${v.items.map(g=>`
   <article class="fav-grant">
     <div class="fav-grant-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${FAV_ICONS[g.icon] || FAV_ICONS.federal}</svg></div>
     <div class="fav-grant-body">
-      <h4>${favEsc(g.title)}</h4>
+      <h3>${favEsc(g.title)}</h3>
       ${g.amount ? `<p class="fav-grant-amount">${favEsc(g.amount)}</p>` : ''}
       <ul>${g.bullets.map(b=> typeof b === 'string'
         ? `<li>${favEsc(b)}</li>`
@@ -231,7 +231,7 @@ FAV_RENDER.grants = (v)=>`<div class="fav-grants">${v.items.map(g=>`
 FAV_RENDER.kinds = (v)=>`<div class="fav-kinds">${v.items.map(k=>`
   <div class="fav-kind fav-tone-${favEsc(k.tone)}">
     <div class="fav-kind-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${FAV_ICONS[k.icon] || ''}</svg></div>
-    <h4>${favEsc(k.title)}</h4>
+    <h3>${favEsc(k.title)}</h3>
     <p class="fav-kind-what">${favEsc(k.what)}</p>
     <div class="fav-kind-text"><p>${favEsc(k.text)}</p>${k.link ? favLink(k.link) : ''}</div>
     <p class="fav-kind-pay"><span>Pay it back?</span> <strong>${favEsc(k.payBack)}</strong></p>
@@ -240,12 +240,12 @@ FAV_RENDER.kinds = (v)=>`<div class="fav-kinds">${v.items.map(k=>`
 /* ---------- loans: subsidized vs. unsubsidized, with yearly limits ---------- */
 FAV_RENDER.loans = (v)=>`
   <div class="fav-loans-top">
-    <div class="fav-loan fav-loan-sub"><h4>Subsidized</h4><p>${favEsc(v.sub)}</p></div>
+    <div class="fav-loan fav-loan-sub"><h3>Subsidized</h3><p>${favEsc(v.sub)}</p></div>
     <div class="fav-loan fav-loan-center">
-      <h4>${favEsc(v.center)}</h4>
+      <h3>${favEsc(v.center)}</h3>
       <div class="fav-rate"><strong>${favEsc(v.rate)}</strong><span>${favEsc(v.rateNote)}</span></div>
     </div>
-    <div class="fav-loan fav-loan-unsub"><h4>Unsubsidized</h4><p>${favEsc(v.unsub)}</p></div>
+    <div class="fav-loan fav-loan-unsub"><h3>Unsubsidized</h3><p>${favEsc(v.unsub)}</p></div>
   </div>
   <p class="fav-loans-caption">${favEsc(v.limitsCaption)}</p>
   <ol class="fav-chevrons">${v.years.map(y=>`
@@ -289,7 +289,7 @@ FAV_WIRE.stepper = (el, v)=>{
     const s = v.steps[cur];
     const phase = v.steps.slice(0, cur + 1).map(x=>x.when).filter(Boolean).pop() || `Step ${cur + 1}`;
     panel.innerHTML = `<p class="fav-panel-tag fav-tone-gold">${favEsc(phase)}</p>
-      <h4 class="fav-panel-h">${favEsc(s.title)}</h4><p class="fav-panel-p">${favEsc(s.text)}</p>`;
+      <h3 class="fav-panel-h">${favEsc(s.title)}</h3><p class="fav-panel-p">${favEsc(s.text)}</p>`;
     pos.textContent = `Step ${cur + 1} of ${v.steps.length}`;
     prev.disabled = cur === 0; next.disabled = cur === v.steps.length - 1;
   };

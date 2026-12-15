@@ -130,7 +130,7 @@
           </details>
           <button type="button" class="tool-btn secondary sd-mine" id="sd-mine">${esc(D.summaryTitle)}</button>
         </aside>
-        <main class="sd-main" id="sd-main"></main>
+        <div class="sd-main" id="sd-main"></div>
       </div>`;
     list.forEach(e => refreshDot(e.id));
     refreshProgress();

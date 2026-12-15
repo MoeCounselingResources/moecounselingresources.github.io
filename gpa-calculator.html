@@ -6,12 +6,15 @@
 <title>GPA Calculator · Moeller Counseling</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/tour.css">
 <link rel="stylesheet" href="assets/css/calculators.css">
 </head>
 <body data-kind="tool" data-hub="school">
+<a class="skip-link" href="#main">Skip to main content</a>
 <!-- GPA Calculator. Courses: assets/data/courses.js · Visit counting: assets/js/calc-tracking.js -->
 
 <header id="site-header"></header>
+<main id="main" tabindex="-1">
 
 <section class="hero">
   <a class="back-link" href="school-counseling.html">← Back to School Counseling</a><br>
@@ -27,11 +30,13 @@
     <aside class="readout" id="readout" aria-live="polite"></aside>
   </div>
 </div>
+</main>
 
 <footer>
   <div class="footer-inner">
     Based on the Grading and GPA Scales in the Moeller Curriculum Guide. This is an estimate for planning; your official GPA and honor roll come from the school. Your entries are saved only on this device.
   </div>
+  <div class="footer-inner footer-policy"><nav class="footer-links" aria-label="Site policies"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="terms.html">Terms of use</a></nav></div>
 </footer>
 
 <div class="modal-overlay" id="modal-overlay" hidden>
@@ -53,6 +58,8 @@
 <script src="assets/data/courses.js"></script>
 <script src="assets/js/calc-tracking.js"></script>
 <script src="assets/js/gpa-calculator.js"></script>
+<script src="assets/data/tour.js"></script>
+<script src="assets/js/tour.js"></script>
 <script data-goatcounter="https://moellercounselor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

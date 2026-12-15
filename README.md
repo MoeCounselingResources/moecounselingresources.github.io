@@ -219,3 +219,19 @@ Each fall, once the new FAFSA opens:
 - Page sections can use `disclaimer` (a quiet note under the intro), `tips` on a card (several callouts), and a multi-paragraph `desc` (separate paragraphs with a blank line).
 - Self-Discovery: a block with `type: "repeat"` shows a set of boxes the student can repeat ("Add another" and "Delete"). Used by Beyond the Hours. `fields` are the boxes; keep the field keys, since older saved answers use them.
 - Sections of type `responsibilities` can use `steps` in a group: an optional `intro` sentence plus a numbered list of `{title, text, links}` (used by Parent Action Items and College Exploration). A group with no `title` shows no heading.
+
+## Every new page needs these (copy them from any existing page)
+- The GoatCounter line before `</body>` (see "Visit counting" above).
+- A `Skip to main content` link right after `<body>`, and the page content inside `<main id="main" tabindex="-1">`.
+- The policy links in the footer: the `<div class="footer-inner footer-policy">` block with Privacy, Accessibility and Terms of use.
+- For the tour: `<link rel="stylesheet" href="assets/css/tour.css">` after `styles.css`, and `assets/data/tour.js` then `assets/js/tour.js` before the GoatCounter line. (Policy pages do not get the tour.)
+
+## Take a tour
+Every page has a "Take a tour" button under its title. Wording: `assets/data/tour.js` (a list of steps for each page type: landing, hub, grade, topic, tool). Logic: `assets/js/tour.js`. Look: `assets/css/tour.css`. A step is `{ selector, title, text }`; if the page does not have that part, the step is skipped. The first step and the "On this page" step are built from the page's own title, description and section headings, so a new page gets a tour with no extra work.
+
+## Site policies (footer only)
+`privacy.html`, `accessibility.html` and `terms.html` are linked only from the footer of every page, not from the menus. They are plain pages: edit the text in the HTML files. Update the Privacy page if the site starts collecting anything new (a form, a new tracker, an AI feature). Keep the date at the top current.
+
+## Accessibility checks
+Target: WCAG 2.2 Level AA. After changes, run an automated check (axe-core) on every page and fix what it finds: contrast, labels, heading order, button size (at least 24 by 24 pixels), landmarks. Tabs and sections that open on click should be checked in their open state too.
+

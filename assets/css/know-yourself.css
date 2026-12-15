@@ -59,7 +59,7 @@ body[data-page="know-yourself"] .index-content{background:#fff; border:2px solid
 .ky-eyebrow{margin:0 0 8px !important; color:var(--sky) !important; font:700 .8rem var(--sans); letter-spacing:.08em; text-transform:uppercase;}
 .ky-hero h2{margin:0 0 12px !important; padding:0 !important; border:0 !important; color:#fff; font-family:var(--serif); font-size:clamp(1.8rem, 5vw, 2.5rem); line-height:1.1;}
 .ky-hero h2:focus-visible{outline:3px solid #fff; outline-offset:4px;}
-.ky-intro p{margin:0 0 10px; max-width:64ch; color:var(--sky); font-weight:600; font-size:1.04rem;}
+.ky-intro p{margin:0 0 10px; max-width:var(--read-max); color:var(--sky); font-weight:600; font-size:1.04rem;}
 .ky-intro p strong{color:#fff;}
 .ky-intro p:last-child{margin-bottom:0;}
 body[data-page="know-yourself"] .index-content > .ex{padding:24px 28px 28px;}
