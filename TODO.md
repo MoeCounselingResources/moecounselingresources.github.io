@@ -49,6 +49,5 @@
 - Test Optional: the "Test Optional List" section is gone and Testing Resources already holds the FairTest link and the "Test Optional: To Submit or Not to Submit" tool. Confirm that nothing else was meant to move.
 - Site policies (privacy.html, accessibility.html, terms.html): have the school's administration or counsel read them before relying on them. They describe only what the site does today. Confirm: (1) GoatCounter does not use cookies or collect personal data (read its current privacy statement); (2) whether the school wants a named contact or email on the Privacy and Accessibility pages instead of "your school counselor"; (3) the Flashcard Studio AI wording, once that feature is switched on.
 - app-tracker.html: a link to a SharePoint spreadsheet has a staff member's account name inside its address. Consider replacing it with a link that does not.
-- CCP page: "2026 Virtual CCP Information Night Video" has no link yet. Send the URL.
-- NCAA Core GPA Calculator: the grade scale (A=4, B=3, C=2, D=1, F=0) is confirmed. It does not know which Moeller courses are NCAA-approved (only World Religions is marked in the Curriculum Guide data). If you can send the approved course list, the calculator can show an "approved" tag on each course.
+- NCAA Core GPA Calculator: the grade scale is confirmed. To tag each course "approved", paste or export the table from Moeller's NCAA-approved course list (the NCAA site blocks automated reading), and send it.
 
