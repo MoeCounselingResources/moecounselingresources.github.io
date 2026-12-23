@@ -19,5 +19,6 @@ const REP_VISITS = [
   {"date": "2027-03-03", "name": "Future Forward: Postsecondary Planning 6:00PM-8:30", "time": "5:00 PM – 9:00 PM"},
   {"date": "2027-03-05", "name": "Rise + Learn #4: 7:15-7:45", "time": "7:00 AM – 8:15 AM"},
   {"date": "2027-03-12", "name": "Freshman Foundations #4 Late Arrival by House", "time": "8:00 AM – 9:00 AM"},
-  {"date": "2027-03-17", "name": "College Knowledge #8 MB by House", "time": "1:30 PM – 2:30 PM"}
+  {"date": "2027-03-17", "name": "College Knowledge #8 MB by House", "time": "1:30 PM – 2:30 PM"},
+  {"date": "2027-03-23", "name": "Testing Day", "time": ""}
 ];
